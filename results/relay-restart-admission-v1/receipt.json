@@ -1,0 +1,138 @@
+{
+ "question": "Does a four-worker local Relay limit also bound admitted, unfinished model-service requests through two abrupt Relay restarts?",
+ "outcome": "Cross-restart admission gate failed. Protocol controls passed.",
+ "measured_at": "2026-12-30T22:52:06.141166+00:00",
+ "completed_at": "2026-12-30T22:52:15.041411+00:00",
+ "preregistered_commit": "bddd56bcbc56f0608e1118c33738cf8bff04dbe8",
+ "relay_commit": "ac5c033449280e6976d40653f3e75d384030882a",
+ "code_sha256": "100f9cdae8963a93fa3885eb0833c76d24e35961b9580cc89a5b23fe865141be",
+ "config_sha256": "df3fb2aac0518f54553ccffa727bc58de150ed3775a2900945d56546e8e09f23",
+ "environment": {
+  "relay": "ac5c033449280e6976d40653f3e75d384030882a",
+  "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "psutil": "7.2.2"
+ },
+ "audit_limits": [
+  "Arm start/end timestamps, sampler thread CPU and serialization/write timestamps were not archived individually. The observed time span gives a wall-time lower bound; throughput uses the archived denominator.",
+  "JSON entity sizes were reserialized using the frozen encoder settings. Attempted provider response bytes include failed writes. The fixture work-finished timestamp precedes the transport write.",
+  "Two process replacements occur before barrier release in the experimental arm. The three sampled PIDs and HTTP traces corroborate the frozen kill/relaunch code; the final cleanup kill is not a replacement.",
+  "The unconfirmed continuation and the subsequent confirmed one share a request ID. One outgoing request was observed only after confirmation; consent here concerns forwarding one completed turn, not identity/tenant authorization or provider guarantees."
+ ],
+ "arms": {
+  "no_restart": {
+   "metrics": {
+    "controls_passed": true,
+    "bound_passed": true,
+    "peak_outstanding": 4,
+    "admitted": 4,
+    "wave_candidates": 12,
+    "wave_terminal": {
+     "stopped": 1,
+     "done": 3
+    },
+    "provider_completions": 6,
+    "completed_followup_controls": 2,
+    "wall_s": 4.2157948,
+    "useful_wave_turns_per_s": 0.711609587829085,
+    "api_latency": {
+     "n": 57,
+     "p50_ms": 18.4756,
+     "p95_ms": 218.2995,
+     "max_ms": 1296.6218
+    },
+    "observed_terminal_latency": {
+     "n": 4,
+     "p50_ms": 3213.4717,
+     "p95_ms": 3388.7674,
+     "max_ms": 3388.7674
+    },
+    "http_body_bytes": {
+     "relay_received": 2079,
+     "relay_sent": 7102,
+     "provider_received": 789,
+     "provider_attempted_response": 491
+    },
+    "trace_serialization_and_write_ms": 2.1622,
+    "trace_bytes": 45667,
+    "trace_sha256": "590179116a561a9f5b62cf2e1061c97d7ad58e57ebf7fca6eed725f80cc1da33",
+    "sampled_relay_max_rss_bytes": 40484864,
+    "sampled_driver_provider_max_rss_bytes": 37253120,
+    "sampler_cpu_ms": 0.0,
+    "samples": 135
+   },
+   "raw_sha256": {
+    "trace.json": "590179116a561a9f5b62cf2e1061c97d7ad58e57ebf7fca6eed725f80cc1da33",
+    "relay.sqlite": "4ed6a55c9b8f4c92557cf8b93f031da40f3c342402a3f24c11d8b582cedfcaa1",
+    "metrics.json": "ae11f7f7e5a0eabf00bad7ece3f14915c8535d7f1866f92b3fed179b90d3d383",
+    "server.log": "403344c812a79edc7827373aa2392030923ff2a55b08837315859c477cc671d7"
+   },
+   "verified_active_at_overload_probes": [
+    4,
+    4,
+    4
+   ],
+   "provider_write_outcomes": {
+    "returned": 6
+   }
+  },
+  "two_restarts": {
+   "metrics": {
+    "controls_passed": true,
+    "bound_passed": false,
+    "peak_outstanding": 12,
+    "admitted": 12,
+    "wave_candidates": 12,
+    "wave_terminal": {
+     "stopped": 3,
+     "failed": 6,
+     "done": 3
+    },
+    "provider_completions": 14,
+    "completed_followup_controls": 2,
+    "wall_s": 3.1470408,
+    "useful_wave_turns_per_s": 0.9532764875498277,
+    "api_latency": {
+     "n": 69,
+     "p50_ms": 15.7047,
+     "p95_ms": 51.1826,
+     "max_ms": 65.3983
+    },
+    "observed_terminal_latency": {
+     "n": 12,
+     "p50_ms": 1287.9077,
+     "p95_ms": 2420.6059,
+     "max_ms": 2420.6059
+    },
+    "http_body_bytes": {
+     "relay_received": 2109,
+     "relay_sent": 11558,
+     "provider_received": 1640,
+     "provider_attempted_response": 1147
+    },
+    "trace_serialization_and_write_ms": 2.4889,
+    "trace_bytes": 60532,
+    "trace_sha256": "57e23fe62caa30b29848610cb04f25c5d32dac165666c0280055620e9befb8fd",
+    "sampled_relay_max_rss_bytes": 40329216,
+    "sampled_driver_provider_max_rss_bytes": 38019072,
+    "sampler_cpu_ms": 0.0,
+    "samples": 101
+   },
+   "raw_sha256": {
+    "trace.json": "57e23fe62caa30b29848610cb04f25c5d32dac165666c0280055620e9befb8fd",
+    "relay.sqlite": "2426389b5c5f8fe0093eeb6e1a3feffb3d15aef74fc02c083ac118497a4eb7a3",
+    "metrics.json": "533715d74313cff42a7e6e0053bba0772c50c8bff7bdaf96c17485b7318ffc5a",
+    "server.log": "907dd0ecd9910da06a597e2fe3c6450635ffae8adb13f03096714fb086a794f9"
+   },
+   "verified_active_at_overload_probes": [
+    4,
+    8,
+    12
+   ],
+   "provider_write_outcomes": {
+    "ConnectionResetError": 8,
+    "returned": 6
+   }
+  }
+ }
+}

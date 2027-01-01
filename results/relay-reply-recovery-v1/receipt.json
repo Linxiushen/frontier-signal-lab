@@ -1,0 +1,524 @@
+{
+  "protocol": "relay-reply-recovery-v1",
+  "preregistration": "595a94056a7fa8b9e869e099bd9dc60062e354a6",
+  "code_freeze": "f2c333a7a5baeea8af7e0dbbe4550ad039633c45",
+  "started_at": "2027-01-01T15:21:21.0544407Z",
+  "ended_at": "2027-01-01T15:21:45.1791442Z",
+  "environment": {
+    "relay": "338b4f230733278460781b2b05c9b0b368d75ca5",
+    "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "psutil": "7.2.2",
+    "sqlite": "3.55.0"
+  },
+  "code_sha256": {
+    "research/protocols/relay-reply-recovery-v1.json": "a29deb0738888ac2ec383e17941b32bc9604050d651203c3c44740fb485836dd",
+    "experiments/relay_reply_recovery.py": "1ece0c5288035ad293d4d607fa8e797b979b391108f9470c3b791a3053a27c5c",
+    "experiments/audit_relay_reply_recovery.py": "b297d8b7552de4f88ffd9b710aea481cae7a4aa86ec4c578721360a6de0c1947",
+    "experiments/relay_restart_admission.py": "100f9cdae8963a93fa3885eb0833c76d24e35961b9580cc89a5b23fe865141be"
+  },
+  "scope": "One ordered two-arm experiment. Single Windows host, external SQLite writer, local deterministic HTTP peer.",
+  "observations": {
+    "control": {
+      "sqlite": [
+        [
+          "pre-kill-1.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ],
+        [
+          "post-reopen-2.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ],
+        [
+          "pre-kill-2.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ],
+        [
+          "post-reopen-3.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ],
+        [
+          "final.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ],
+        [
+          "relay.sqlite",
+          "done",
+          1,
+          "receipt-1"
+        ]
+      ],
+      "provider_replies": 1,
+      "durable_target_replies": 1,
+      "native_lock_errors": 0,
+      "provider_request_sha256": "64e79df7332d2df10bcd1ac8ca9f5b861bf416f3c8dbd6df40579e6c9317a46f",
+      "target_request_sha256": "67c6cd56f6383a192a6f18db299f91d18ec574c41201308170bb9c0761192f28",
+      "pids": [
+        28892,
+        3644,
+        15504
+      ],
+      "wall_s": 6.2142415,
+      "sample_max_combined_rss_bytes": 65511424,
+      "http_body_bytes": {
+        "relay_received": 910,
+        "relay_sent": 5629,
+        "provider_received": 152,
+        "provider_sent": 77
+      },
+      "api_latency": {
+        "n": 26,
+        "p50_ms": 9.6486,
+        "p95_ms": 19.5509,
+        "max_ms": 25.5321
+      },
+      "initial_send_to_first_http_observation_of_durable_reply_s": 1.1597135,
+      "overheads_and_throughput": {
+        "sampler_cpu_ms": 15.625,
+        "trace_write_ms": 1.6832,
+        "backup_wall_ms": 40.9028,
+        "useful_target_turns_per_s": 0.16092068517131175
+      },
+      "lock_observation_elapsed_s": [],
+      "restart_visibility_latency_s": [
+        1.215185,
+        1.2389755
+      ],
+      "target_body": {
+        "request_id": "f80562ff491d4b92b39aa4ef805fb543",
+        "model": "deepseek",
+        "revision": 0,
+        "prompt": "target reply persistence",
+        "context": "prompt"
+      },
+      "epoch_relative_to_first_process_ms": [
+        {
+          "epoch": 1,
+          "pid": 28892,
+          "ready_ms": 293.959,
+          "exit_ms": 1522.764,
+          "exit_code": 1,
+          "forced_restart": true,
+          "mutations": [
+            [
+              "create-target",
+              201
+            ],
+            [
+              "create-demo",
+              201
+            ],
+            [
+              "target",
+              202
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        },
+        {
+          "epoch": 2,
+          "pid": 3644,
+          "ready_ms": 1734.94,
+          "exit_ms": 3838.131,
+          "exit_code": 1,
+          "forced_restart": true,
+          "mutations": [
+            [
+              "replay",
+              202
+            ],
+            [
+              "retry-stale",
+              409
+            ],
+            [
+              "retry-unconfirmed",
+              409
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        },
+        {
+          "epoch": 3,
+          "pid": 15504,
+          "ready_ms": 4070.341,
+          "exit_ms": 6170.98,
+          "exit_code": 1,
+          "forced_restart": false,
+          "mutations": [
+            [
+              "replay",
+              202
+            ],
+            [
+              "retry-stale",
+              409
+            ],
+            [
+              "retry-unconfirmed",
+              409
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        }
+      ],
+      "memory_samples": 200
+    },
+    "blocked": {
+      "sqlite": [
+        [
+          "pre-kill-1.sqlite",
+          "pending",
+          1,
+          null
+        ],
+        [
+          "post-reopen-2.sqlite",
+          "failed",
+          1,
+          null
+        ],
+        [
+          "pre-kill-2.sqlite",
+          "pending",
+          2,
+          null
+        ],
+        [
+          "post-reopen-3.sqlite",
+          "failed",
+          2,
+          null
+        ],
+        [
+          "final.sqlite",
+          "done",
+          3,
+          "receipt-3"
+        ],
+        [
+          "relay.sqlite",
+          "done",
+          3,
+          "receipt-3"
+        ]
+      ],
+      "provider_replies": 3,
+      "durable_target_replies": 1,
+      "native_lock_errors": 2,
+      "provider_request_sha256": "64e79df7332d2df10bcd1ac8ca9f5b861bf416f3c8dbd6df40579e6c9317a46f",
+      "target_request_sha256": "67c6cd56f6383a192a6f18db299f91d18ec574c41201308170bb9c0761192f28",
+      "pids": [
+        27672,
+        27340,
+        27644
+      ],
+      "wall_s": 17.3998773,
+      "sample_max_combined_rss_bytes": 66084864,
+      "http_body_bytes": {
+        "relay_received": 984,
+        "relay_sent": 5809,
+        "provider_received": 456,
+        "provider_sent": 231
+      },
+      "api_latency": {
+        "n": 28,
+        "p50_ms": 9.4064,
+        "p95_ms": 25.8068,
+        "max_ms": 31.3905
+      },
+      "initial_send_to_first_http_observation_of_durable_reply_s": 16.9855544,
+      "overheads_and_throughput": {
+        "sampler_cpu_ms": 0.0,
+        "trace_write_ms": 2.6013,
+        "backup_wall_ms": 47.2229,
+        "useful_target_turns_per_s": 0.057471669642176156
+      },
+      "lock_observation_elapsed_s": [
+        5.5168508,
+        5.489552
+      ],
+      "restart_visibility_latency_s": [
+        1.2400124,
+        1.2156765
+      ],
+      "target_body": {
+        "request_id": "f80562ff491d4b92b39aa4ef805fb543",
+        "model": "deepseek",
+        "revision": 0,
+        "prompt": "target reply persistence",
+        "context": "prompt"
+      },
+      "epoch_relative_to_first_process_ms": [
+        {
+          "epoch": 1,
+          "pid": 27672,
+          "ready_ms": 251.086,
+          "exit_ms": 6972.913,
+          "exit_code": 1,
+          "forced_restart": true,
+          "mutations": [
+            [
+              "create-target",
+              201
+            ],
+            [
+              "create-demo",
+              201
+            ],
+            [
+              "target",
+              202
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        },
+        {
+          "epoch": 2,
+          "pid": 27340,
+          "ready_ms": 7186.509,
+          "exit_ms": 14896.547,
+          "exit_code": 1,
+          "forced_restart": true,
+          "mutations": [
+            [
+              "replay",
+              202
+            ],
+            [
+              "retry-stale",
+              409
+            ],
+            [
+              "retry-unconfirmed",
+              409
+            ],
+            [
+              "retry-confirmed",
+              202
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        },
+        {
+          "epoch": 3,
+          "pid": 27644,
+          "ready_ms": 15109.023,
+          "exit_ms": 17340.79,
+          "exit_code": 1,
+          "forced_restart": false,
+          "mutations": [
+            [
+              "replay",
+              202
+            ],
+            [
+              "retry-stale",
+              409
+            ],
+            [
+              "retry-unconfirmed",
+              409
+            ],
+            [
+              "retry-confirmed",
+              202
+            ],
+            [
+              "demo-send",
+              202
+            ]
+          ]
+        }
+      ],
+      "memory_samples": 562
+    }
+  },
+  "audit_sha256": "f09f56987582013cf254908262e704f9c81a1ce1e970a502259c210d753706ad",
+  "audit_wall_s": 0.1461827,
+  "raw_manifest_sha256": "2780ac85242bcc8b4fbbe8122ccc4216af40e58a5491602ff61b2585848e63ed",
+  "raw_file_count": 31,
+  "raw_size_bytes": 413058,
+  "raw_files": [
+    {
+      "path": "blocked/final.sqlite",
+      "size": 24576,
+      "sha256": "cfad9518202ce785468c12c1d89f0cbff5c4e1b3c48a610f42b0db384a75c575"
+    },
+    {
+      "path": "blocked/metrics.json",
+      "size": 579,
+      "sha256": "ff56dfd080fbb2b515e6e011921557230f2cbdedfedf1f6303e445e1b31135f1"
+    },
+    {
+      "path": "blocked/post-reopen-2.sqlite",
+      "size": 24576,
+      "sha256": "7fba4c3a3239fc0ed4c11f376fad32acf45c96721c87d350ca2b675435224caf"
+    },
+    {
+      "path": "blocked/post-reopen-3.sqlite",
+      "size": 24576,
+      "sha256": "7b4096db2dd71c93795d819b5d24a638b3e349155545ef3aa9a1f55af98df22c"
+    },
+    {
+      "path": "blocked/pre-kill-1.sqlite",
+      "size": 24576,
+      "sha256": "164aad6babe05f7d03897add64e04ff2316003183044d77f9e6e87c42eab2c30"
+    },
+    {
+      "path": "blocked/pre-kill-2.sqlite",
+      "size": 24576,
+      "sha256": "920f32fe04fb5ed4c77fbf0818c0f4804342014a38c18e140bd933128c76d59f"
+    },
+    {
+      "path": "blocked/relay.sqlite",
+      "size": 24576,
+      "sha256": "ac11afe140e535d72d144cb58cf5920d94f5029f04893fb414d571aa5d47648f"
+    },
+    {
+      "path": "blocked/relay.sqlite.lock",
+      "size": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "blocked/stderr-1.log",
+      "size": 1865,
+      "sha256": "875a2836745ee17e038075d09fffda6f7ccfe733614eb3cb6e302518dc66c173"
+    },
+    {
+      "path": "blocked/stderr-2.log",
+      "size": 2186,
+      "sha256": "ebdb2f98348cc0c0e6faf4daf578d904703390e40d99f8d106bc519dc2a21897"
+    },
+    {
+      "path": "blocked/stderr-3.log",
+      "size": 1119,
+      "sha256": "701a174b22360ad6e740653a171b18de5db66f47299090ecb3d14e35fc4e951c"
+    },
+    {
+      "path": "blocked/stdout-1.log",
+      "size": 32,
+      "sha256": "9f927faa668f865f27641513ec9f6d25322601b20da6af39b5d4f446ef6c3d02"
+    },
+    {
+      "path": "blocked/stdout-2.log",
+      "size": 32,
+      "sha256": "092fb3c48c5aaf4c4dc7b8d1cc0e370afc1cf371d3cdceb7ed38b423ad343146"
+    },
+    {
+      "path": "blocked/stdout-3.log",
+      "size": 32,
+      "sha256": "320dba684ce36a02e4d53453efed39baba7d8d7e284d84ced65a401cf870ff1e"
+    },
+    {
+      "path": "blocked/trace.json",
+      "size": 71145,
+      "sha256": "8beefcf0b5ee63a9c9d6bbbdc4a0290da10ec72793f3756f123ed6ca7dccfdbb"
+    },
+    {
+      "path": "control/final.sqlite",
+      "size": 24576,
+      "sha256": "e07a5f3b74d1faa09c7e89c36d4c29134c6d64b30170c4b381fa1ccab2e71b49"
+    },
+    {
+      "path": "control/metrics.json",
+      "size": 579,
+      "sha256": "17c467d4af74bd8956d748ae0bd56a4a316f20656915236666fce4d725a17c19"
+    },
+    {
+      "path": "control/post-reopen-2.sqlite",
+      "size": 24576,
+      "sha256": "5f492265a1fb8e96e56a3ce056cb961e176a5ef4fa4d2fcf97d61d058bb6d99f"
+    },
+    {
+      "path": "control/post-reopen-3.sqlite",
+      "size": 24576,
+      "sha256": "df910e32d40ad4862069f83eb6333e586f08d046a635b0a86d97939c4790be9f"
+    },
+    {
+      "path": "control/pre-kill-1.sqlite",
+      "size": 24576,
+      "sha256": "5f492265a1fb8e96e56a3ce056cb961e176a5ef4fa4d2fcf97d61d058bb6d99f"
+    },
+    {
+      "path": "control/pre-kill-2.sqlite",
+      "size": 24576,
+      "sha256": "df910e32d40ad4862069f83eb6333e586f08d046a635b0a86d97939c4790be9f"
+    },
+    {
+      "path": "control/relay.sqlite",
+      "size": 24576,
+      "sha256": "b588231c2c0f39780da0088929ca79f90bf24d37ab2a562ee145a68a8f9218b4"
+    },
+    {
+      "path": "control/relay.sqlite.lock",
+      "size": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "control/stderr-1.log",
+      "size": 798,
+      "sha256": "34da0d4802cce0f4668022ef2deb82dcf62eb0d01614d4f74b24d049135ae11d"
+    },
+    {
+      "path": "control/stderr-2.log",
+      "size": 998,
+      "sha256": "6f114deb8cec1ef5d9256baad011214f7a1d36c731afe628fb2d08836e688c62"
+    },
+    {
+      "path": "control/stderr-3.log",
+      "size": 998,
+      "sha256": "844696a52725ccc41e3285b2c918a38ccbd62f0c393f26d32b74f66ffad2b39b"
+    },
+    {
+      "path": "control/stdout-1.log",
+      "size": 32,
+      "sha256": "cc34c766e8ecd22d7fcf7fc7d75994a7be61ddfcf16ca1f1e15e7ba8e830c90f"
+    },
+    {
+      "path": "control/stdout-2.log",
+      "size": 32,
+      "sha256": "5069ec672dde8eda28db80b2d34e703ebf4f77134f6a25be846bd217bdeb2cdc"
+    },
+    {
+      "path": "control/stdout-3.log",
+      "size": 32,
+      "sha256": "81d4bcce82e14860f6152708f24c01afdfffa549ad0a7753e5ba739370ccf3fb"
+    },
+    {
+      "path": "control/trace.json",
+      "size": 37453,
+      "sha256": "4ac28f8d4d0907b6365bf29174defa2f7d25c2fa1cbf49367c2a7449af7afb97"
+    },
+    {
+      "path": "environment.json",
+      "size": 232,
+      "sha256": "c028d20098d37fe037171d84d9406c15fe6355037b85e7e5582da70367dcb621"
+    }
+  ]
+}

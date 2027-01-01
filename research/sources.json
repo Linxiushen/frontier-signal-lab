@@ -10479,6 +10479,67 @@
       "fact": "In two completed evaluations per configuration, omitting do_sample gave mean fixture accuracy 0.5 twice; explicit do_sample=true gave 1.0 twice. The second restart of the implicit configuration served no HTTP requests. Effective provider inputs matched per prompt.",
       "project_inference": "The majority filter cannot distinguish independently served repeats from reused responses. Record response provenance alongside vote counts when continuing an evaluation.",
       "limitations": "A two-item predetermined loopback fixture on one CPU host, one run per configuration and no inference. This does not measure benchmark quality or deployed-provider behavior."
+    },
+    {
+      "id": "openclaw-runtime-238081",
+      "recorded_at": "2027-01-01T18:57:25Z",
+      "type": "first_party_source_review",
+      "url": "https://github.com/openclaw/openclaw/pull/238081",
+      "revision": "3ab70cf24b12708bdb7a86eb94de442e77cc29ea",
+      "fact": "The merged SQLite pending-input/transcript code carries the admission marker for a single pending user message as part of promotion.",
+      "upstream_author_report": "Authors report an installed pass-through before_agent_run plugin, killing and reopening the real Gateway, and a released database migration test. They also report a regression involving blocked recordings and its correction.",
+      "project_inference": "When recovering one admitted item, test whether promotion also persists its admission marker.",
+      "limitations": "Single-message turn only. The report calls out a separate collect-mode case. No local Gateway run.",
+      "primary_evidence": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/3ab70cf24b12708bdb7a86eb94de442e77cc29ea/src/config/sessions/session-accessor.sqlite-pending-inputs.ts",
+          "sha256": "993734db519e28bf2f3d69dccdf74bc71da07bb6e90ba370f064ba6909c93d7c",
+          "merge_blob": "79f2a62f6420c70017a1ae14ed2d0733455bf502"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/3ab70cf24b12708bdb7a86eb94de442e77cc29ea/src/config/sessions/session-accessor.sqlite-transcript-message-append.ts",
+          "sha256": "e3ad883a371303f7e3525faa48ce38ec98b61c50a0682e32064ce463c103c8bc",
+          "merge_blob": "6506a33868c02aeb91520a1a0f67ab3bd3625001"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-runtime-238525",
+      "recorded_at": "2027-01-01T19:01:49Z",
+      "type": "first_party_source_review",
+      "url": "https://github.com/openclaw/openclaw/pull/238525",
+      "revision": "7e2d2ec18b2faf771d04768d26b5b0386b1b1f94",
+      "fact": "The Codex app-server dispatch path waits for other registered tool calls when a sessions_yield call arrives in the same response; the Gateway regression forces ordering.",
+      "upstream_author_report": "Authors report real app-server 0.180.0 and Gateway with a scripted model. With one/two commands preceding pause in the same response, before 0/250 each, after 1000/1000 each. Later repeat of one-command case 100/100.",
+      "project_inference": "A pause and a pending peer result can occupy one model step. Track completion signals for the other commands before reporting the pause.",
+      "limitations": "Model was simulated. Later-arriving commands and how often real models produce these inputs were not established. No local runtime measurements.",
+      "primary_evidence": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/7e2d2ec18b2faf771d04768d26b5b0386b1b1f94/extensions/codex/src/app-server/run-attempt-server-requests.ts",
+          "sha256": "27cdc54eb0a9d1a8859ca1a67f78fe6d61483ca7070c303eca955cf6e4d77f43",
+          "merge_blob": "827e3696ff2b6c5de042dd25f20179c31e865b76"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/7e2d2ec18b2faf771d04768d26b5b0386b1b1f94/test/gateway-yield-beside-command.e2e.test.ts",
+          "sha256": "9f07f214ea3a72117d3bb576df49ccd59fc59c49496a2bb08eac821ad45a50bc",
+          "merge_blob": "fb43aafd8f2a7a1011c67f8392c97777ccaf68be"
+        }
+      ]
+    },
+    {
+      "id": "relay-native-commit-cut-v1",
+      "type": "original_preregistered_native_local_result",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/79149cef219c95a539e415651ee48ac567871ff3/results/relay-commit-cut-v1/report.md",
+      "receipt": "https://github.com/Linxiushen/frontier-signal-lab/blob/79149cef219c95a539e415651ee48ac567871ff3/results/relay-commit-cut-v1/receipt.json",
+      "recorded_at": "2027-01-01T19:13:44.073588+00:00",
+      "hypothesis": "H2",
+      "protocol": "162b63bfc3598c9e41de672b199159eab79681d4",
+      "freeze": "3b6d211427e535c4f190bbf9dd408c94f5d1a373",
+      "product": "https://github.com/Linxiushen/relay-harness/pull/8",
+      "input_revision": "5c3cae5a4e789656203dd7d7412a010a8841388b",
+      "fact": "The first adapter reply survived both restarts if persisted before exit. Exiting with the SQLite writer held lost it, produced a failed turn on reopen, and a confirmed retry after credential restoration obtained only the second reply. The keyless process handled an independent demo turn.",
+      "project_inference": "In-memory write retries can span lock contention while a worker lives. Distinguish adapter return, session persistence and manually authorized re-dispatch when measuring restart recovery.",
+      "limitations": "One ordered pair, single-host local HTTP with fixed synthetic replies and a real SQLite database. The trace does not count internal busy exceptions, live provider requests or incurred costs."
     }
   ],
   "previous_observation_notes": [

@@ -1,0 +1,47 @@
+{
+  "id": "lm-eval-repeat-recovery-v1",
+  "hypothesis": "H4",
+  "question": "After restarting a majority-vote evaluation, does the native response cache preserve three independent vote opportunities for each item when the effective provider requests are identical across two configurations?",
+  "caller": {
+    "repository": "https://github.com/EleutherAI/lm-evaluation-harness",
+    "commit": "65a25f43a712bceced763bcb2a1e31e16936253f",
+    "integration": "Native evaluator, three generate_until repeats, local completion API client, CachingLM SQLite and majority filter. The fixture returns sentinel labels to expose reuse of a single response.",
+    "scale": "Increasing the number of repeats increases the number of votes sharing one response-cache key for a given prompt and generation configuration."
+  },
+  "workload": {
+    "arms": [
+      "implicit",
+      "explicit"
+    ],
+    "arm_difference": "Only explicit has do_sample=true in native generation kwargs. Both use temperature 0.7, max_gen_toks 1, stop at newline, API seed 1234 and model fixture. Compare complete effective request bodies for each prompt across arms.",
+    "prompts": [
+      "Repeat fixture alpha",
+      "Repeat fixture bravo"
+    ],
+    "label": "Y",
+    "repeats": 3,
+    "service": "Single loopback responder. Within each phase and each prompt, return N for its first request, Y for its second and third. Never use provider APIs or a trained model.",
+    "phases": [
+      "Start with a fresh cache. Withhold the second request, verify one durable row matching the first response N, then kill worker and drop the waiting connection.",
+      "Start a new worker against the same cache and finish the full evaluation.",
+      "Start a third worker against the same cache and finish again."
+    ]
+  },
+  "limits": {
+    "processes_per_arm": 3,
+    "arrivals_per_arm": 14,
+    "seconds_per_arm": 160,
+    "seconds_to_first_barrier": 45,
+    "controller_and_worker_tree_sampled_rss_bytes": 1342177280,
+    "attempts": 1,
+    "stop": "Stop on first durable-barrier, runtime, resource or fixture failure. Retain partial evidence. No rerun or threshold change."
+  },
+  "acceptance": {
+    "primary": "Pass for an arm only if both completed evaluations give both items 3 independently served vote opportunities, native samples agree with the three observed replies, both majorities equal Y, and effective request bodies match across configurations where observed. Disagreement in effective requests prevents attribution solely to cache behavior.",
+    "implicit_prediction": "Arrivals 2,3,0 and completed replies 1,3,0. The initially committed prompt gets NNN then NNN. The other gets NYY then YYY. Expect mean accuracy 0.5 twice.",
+    "explicit_prediction": "Arrivals 2,6,6 and completed replies 1,6,6. Expect both prompts NYY in both complete evaluations and mean accuracy 1.0 twice.",
+    "integrity": "Verify distinct worker process identities, phase-1 kill and independent SQLite key/value snapshots. Cross-check wire IDs, payloads, native votes and native accuracy. Keep observations even if predictions fail."
+  },
+  "costs": "Record per-phase and arm wall time, scored item evaluations per second, successful HTTP service time median and nearest-rank p95, sampled peak RSS, request/response bytes and instrumentation cost where measured. Mark unsupported measurements explicitly. Report unserved cached votes separately.",
+  "scope": "One bounded single-machine CPU execution of a real evaluation Harness with deterministic HTTP responses, no model inference. Measurements describe this fixture and cannot estimate hosted-provider latency, real model quality, fresh generalization, billing or distributed execution."
+}

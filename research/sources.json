@@ -10540,6 +10540,68 @@
       "fact": "The first adapter reply survived both restarts if persisted before exit. Exiting with the SQLite writer held lost it, produced a failed turn on reopen, and a confirmed retry after credential restoration obtained only the second reply. The keyless process handled an independent demo turn.",
       "project_inference": "In-memory write retries can span lock contention while a worker lives. Distinguish adapter return, session persistence and manually authorized re-dispatch when measuring restart recovery.",
       "limitations": "One ordered pair, single-host local HTTP with fixed synthetic replies and a real SQLite database. The trace does not count internal busy exceptions, live provider requests or incurred costs."
+    },
+    {
+      "id": "openclaw-runtime-238631",
+      "type": "first_party_source_review",
+      "url": "https://github.com/openclaw/openclaw/pull/238631",
+      "recorded_at": "2027-01-01T21:26:29.648281+00:00",
+      "published_at": "2027-01-01T21:03:28Z",
+      "fact": "A pending-message edit has its own session/controller operation, with the replacement in the pending input store.",
+      "author_report": "The PR reports two-window editing of the same queued input and a real Gateway killed during the edit and restarted. Only the edited input ran once after resume.",
+      "interpretation": "Queued-message replacement needs a durable operation identity across clients and restarts.",
+      "limitations": "This is a queued-input replacement outcome, not external effect idempotency or proof for all clients.",
+      "primary_evidence": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/907eeeda1ccd342aa137df78affbf272c9a68e59/src/config/sessions/session-pending-input-operations.kernel.ts",
+          "sha256": "f2b36b23c8685a02fa804b12828a37dedeb3a07e283273f1d68b0dc610945709"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/907eeeda1ccd342aa137df78affbf272c9a68e59/src/gateway/pause-queued-two-people.e2e.test.ts",
+          "sha256": "371b4db936777a10f26fad0116e5dce8340731b0183590689f01a7b34e0bb344"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-runtime-238633",
+      "type": "first_party_source_review",
+      "url": "https://github.com/openclaw/openclaw/pull/238633",
+      "recorded_at": "2027-01-01T21:26:29.648281+00:00",
+      "published_at": "2027-01-01T21:04:24Z",
+      "fact": "The embedded runner can use a shortened transient history after a provider rejects a prompt and compaction fails. It preserves the stored transcript and bounds the fallback.",
+      "author_report": "Real Gateway with a scripted size-rejecting model endpoint. Author reports handling a transient error when retrying the shortened copy and retaining terminal errors when the shortened copy is also too large.",
+      "interpretation": "Preserve the stored transcript separately from a shortened provider request after compaction fails.",
+      "limitations": "No real-model answer-quality measurement, and no local runner execution.",
+      "primary_evidence": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/5fbc659a3e4a57dff62d0e019c4a7307e009446a/src/agents/embedded-agent-runner/run/overflow-context-recovery.ts",
+          "sha256": "fdbeaf1c6b8665c23382545f980a1be81819d52556a0b704f5d4b73fedb3d198"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/5fbc659a3e4a57dff62d0e019c4a7307e009446a/src/agents/embedded-agent-runner/run/overflow-context-recovery.test.ts",
+          "sha256": "6703f97f8610139ad27b8561061cd6643bfd3a584c624aea6c4fc83c7751c7c5"
+        }
+      ]
+    },
+    {
+      "id": "pythia-learned-depth-bank-v1",
+      "type": "original_preregistered_native_local_result",
+      "hypothesis": "H1",
+      "recorded_at": "2027-01-01T21:26:29.648281+00:00",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/94d738cedae5b189d0dc99a639f161e3c01945fe/results/pythia-depth-bank-v1/report.md",
+      "receipt": "https://github.com/Linxiushen/frontier-signal-lab/blob/94d738cedae5b189d0dc99a639f161e3c01945fe/results/pythia-depth-bank-v1/receipt.json",
+      "protocol": "5dc92f23d8576ca5ed40f66f2654d95cd64a64ba",
+      "freeze": "e0369d2ee3a3b0539610ab9f7c7d24c5ea17f422",
+      "base_model": "EleutherAI/pythia-14m@cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+      "fact": "Twelve native CPU fine-tuning endpoints from dense, full-depth and two-input mixers. The two-input mixer passed 0/4 registered quality comparisons and 2/4 cost comparisons; 0/4 passed jointly.",
+      "acceptance": {
+        "quality_groups": 0,
+        "cost_groups": 2,
+        "joint_groups": 0,
+        "overall": false
+      },
+      "interpretation": "Explicit depth history, working-set high-water and training-token throughput are separate measurements; only the held-out loss evaluates the registered quality comparison.",
+      "limitations": "One 14M pretrained checkpoint, two seeds, seven public addresses as terminal evaluation, one Windows CPU host, no distributed communication or accelerator measurements. The historic saved-tensor INT8 failures remain separate."
     }
   ],
   "previous_observation_notes": [

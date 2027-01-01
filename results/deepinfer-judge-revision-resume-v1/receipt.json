@@ -1,0 +1,727 @@
+{
+  "protocol": "deepinfer-judge-revision-resume-v1",
+  "started_utc": "2027-01-01T13:15:19.5416677Z",
+  "preregistration": "afdc84ca334b068b1e34d8adc4178a3b9af8ca87",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "deepinfer": "400cfd73a8cb59d08b5afa4a50fbc27aa759eed9",
+    "requests": "2.34.2",
+    "psutil": "7.2.2",
+    "upstream_pr": "https://github.com/deepseek-ai/DeepInfer/pull/340"
+  },
+  "input_pr_state_during_run": "open, unmerged at pinned head",
+  "native_trial_count": 1,
+  "ordered_arms": [
+    "alias",
+    "versioned",
+    "reference"
+  ],
+  "seed": 0,
+  "rollouts_per_arm": 8,
+  "judge_concurrency": 1,
+  "fixture_replies": {
+    "A": "correct",
+    "B": "wrong"
+  },
+  "frozen_bounds": {
+    "calls_per_arm": 16,
+    "phase_seconds": 30,
+    "trial_seconds": 180,
+    "sampled_controller_and_scorer_RSS_MiB": 512
+  },
+  "audit": {
+    "script": "experiments/audit_deepinfer_judge_revision_resume.py",
+    "script_sha256": "146d88575309fb653c4f09b5f94fbcf577846e280df67d24e0686221d91cff7b",
+    "http_body_trace_sha256": "fcd7b0c192d6dd03d824dedc9baf5e4c91c9266bfd3477f9a0c9dbed131e8d0e",
+    "stopped_sqlite_backups_verified": 7,
+    "final_databases_verified": 3,
+    "method": "Recomputed each primary key from the parsed on-wire JSON payload, normalized base URL, equivalence protocol and (aime, task, 0). Compared the full key-to-verdict-and-stop-reason mapping in each backup and final DB; held calls supplied no reply and entered no checkpoint at the barrier. Reconciled native per-task and aggregate scores against successful requests and cold B.",
+    "predictions": {
+      "alias_three_differ_from_cold": true,
+      "preregistered_db_counts": true,
+      "preregistered_wire_calls": true,
+      "reference_has_eight_wrong": true,
+      "versioned_agrees_with_cold": true
+    },
+    "stale_tasks_against_cold_B": {
+      "alias": [
+        "q0",
+        "q1",
+        "q2"
+      ],
+      "versioned": []
+    },
+    "input_files_byte_identical_across_arms": [
+      "tasks.jsonl",
+      "raw_rank000.jsonl"
+    ],
+    "common_fixture_endpoint": "http://127.0.0.1:59534/v1"
+  },
+  "metrics": {
+    "throughput": "final scored tasks or cold-B-consistent tasks divided by arm wall seconds (including SQLite snapshots)",
+    "latency": "server handler elapsed milliseconds for successful responses only, from beginning of do_POST through body write; median and nearest-rank ceil(0.95*n)",
+    "rss": "maximum of sampled controller (which also hosted the HTTP fixture) plus native scorer RSS in one phase, in bytes; nominal 10 ms sleep between polls",
+    "observation": "timed wall seconds inside polling iterations, including RSS/SQLite barrier observation and the kill call; excludes polling sleep, backup, artifact writes and HTTP trace overhead",
+    "communication": "HTTP body bytes only; held request bodies count with zero response bytes"
+  },
+  "arms": {
+    "alias": {
+      "wall_s": 1.314175300009083,
+      "phases": [
+        {
+          "pid": 23560,
+          "returncode": 1,
+          "phase": 1,
+          "revision": "A",
+          "model": "judge-alias",
+          "barrier_db_rows": 3,
+          "db_rows": 3,
+          "wall_s": 0.398673100018641,
+          "sampled_rss_peak_bytes": 69902336,
+          "rss_samples": 35,
+          "polling_and_rss_s": 0.025021900102728978,
+          "native_cache_hits": 0,
+          "native_misses_submitted_to_pool": 8,
+          "request_count": 4,
+          "request_body_bytes": 11760,
+          "response_body_bytes": 285,
+          "successful_handler": {
+            "n": 3,
+            "p50_ms": 0.14200000441633165,
+            "p95_ms": 0.22620000527240336
+          }
+        },
+        {
+          "pid": 8184,
+          "returncode": 1,
+          "phase": 2,
+          "revision": "B",
+          "model": "judge-alias",
+          "barrier_db_rows": 5,
+          "db_rows": 5,
+          "wall_s": 0.43005200001061894,
+          "sampled_rss_peak_bytes": 70713344,
+          "rss_samples": 34,
+          "polling_and_rss_s": 0.06761329993605614,
+          "native_cache_hits": 3,
+          "native_misses_submitted_to_pool": 5,
+          "request_count": 3,
+          "request_body_bytes": 8820,
+          "response_body_bytes": 186,
+          "successful_handler": {
+            "n": 2,
+            "p50_ms": 0.13085000682622194,
+            "p95_ms": 0.13940001372247934
+          }
+        },
+        {
+          "pid": 15372,
+          "returncode": 0,
+          "phase": 3,
+          "revision": "B",
+          "model": "judge-alias",
+          "barrier_db_rows": null,
+          "db_rows": 8,
+          "wall_s": 0.42771439999341965,
+          "sampled_rss_peak_bytes": 70737920,
+          "rss_samples": 39,
+          "polling_and_rss_s": 0.0022216999204829335,
+          "native_cache_hits": 5,
+          "native_misses_submitted_to_pool": 3,
+          "request_count": 3,
+          "request_body_bytes": 8820,
+          "response_body_bytes": 279,
+          "successful_handler": {
+            "n": 3,
+            "p50_ms": 0.12589999823831022,
+            "p95_ms": 0.13110000872984529
+          }
+        }
+      ],
+      "requests": 10,
+      "successful_http_responses": 8,
+      "request_body_bytes": 29400,
+      "response_body_bytes": 750,
+      "successful_handler": {
+        "n": 8,
+        "p50_ms": 0.12984999921172857,
+        "p95_ms": 0.22620000527240336
+      },
+      "native_scored_successfully": 8,
+      "native_pass_at_1": 0.375,
+      "matches_cold_B": 5,
+      "scored_tasks_per_s": 6.087467935171744,
+      "cold_B_consistent_tasks_per_s": 3.80466745948234,
+      "sampled_peak_rss_bytes": 70737920,
+      "rss_samples": 108,
+      "timed_observation_s": 0.09485689995926805,
+      "task_results": {
+        "q0": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "1b541f4996ec1b766072db764a5b6a9080a2dfc2a496c97f9f1afadd90afcdaa"
+          },
+          "final_judge_raw": "correct",
+          "matches_cold_B": false
+        },
+        "q1": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "299ef38c01904457f7ace570fd816544c2fad100a76ef85d43503991b7803726"
+          },
+          "final_judge_raw": "correct",
+          "matches_cold_B": false
+        },
+        "q2": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "fd6c0e07ccdf80cd36968875bdf78379a90c444288498e573dc31d9736351992"
+          },
+          "final_judge_raw": "correct",
+          "matches_cold_B": false
+        },
+        "q3": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "held"
+            },
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "835004fe6c9f8acd9f7a74480ebf581ebba9a81812f50a7195966cea35009bec"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q4": {
+          "wire": [
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "cb8a42b1bd485ca3b2573888fd36928a8cab546a18dc474b00dfa4530c62b45c"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q5": {
+          "wire": [
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "held"
+            },
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "7bb1e00a537671d23fe48106265c3a0f598c3f4154de1100f1ffd9034f804ad1"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q6": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "a1b014612d0845a79bcc09f8bc8408b3789b7843754d30c9eb76253d209e404a"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q7": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-alias": "1144448631f16f9c89f826537c7bf6901d7448967a59121868ddf7d64be11aae"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        }
+      }
+    },
+    "versioned": {
+      "wall_s": 1.3397817999939434,
+      "phases": [
+        {
+          "pid": 29132,
+          "returncode": 1,
+          "phase": 1,
+          "revision": "A",
+          "model": "judge-A",
+          "barrier_db_rows": 3,
+          "db_rows": 3,
+          "wall_s": 0.4197732000029646,
+          "sampled_rss_peak_bytes": 70873088,
+          "rss_samples": 36,
+          "polling_and_rss_s": 0.040715500043006614,
+          "native_cache_hits": 0,
+          "native_misses_submitted_to_pool": 8,
+          "request_count": 4,
+          "request_body_bytes": 11744,
+          "response_body_bytes": 285,
+          "successful_handler": {
+            "n": 3,
+            "p50_ms": 0.1404000213369727,
+            "p95_ms": 0.14280001050792634
+          }
+        },
+        {
+          "pid": 10944,
+          "returncode": 1,
+          "phase": 2,
+          "revision": "B",
+          "model": "judge-B",
+          "barrier_db_rows": 5,
+          "db_rows": 5,
+          "wall_s": 0.392170500010252,
+          "sampled_rss_peak_bytes": 70795264,
+          "rss_samples": 36,
+          "polling_and_rss_s": 0.00686129997484386,
+          "native_cache_hits": 0,
+          "native_misses_submitted_to_pool": 8,
+          "request_count": 3,
+          "request_body_bytes": 8808,
+          "response_body_bytes": 186,
+          "successful_handler": {
+            "n": 2,
+            "p50_ms": 0.15535000420641154,
+            "p95_ms": 0.16429999959655106
+          }
+        },
+        {
+          "pid": 22608,
+          "returncode": 0,
+          "phase": 3,
+          "revision": "B",
+          "model": "judge-B",
+          "barrier_db_rows": null,
+          "db_rows": 11,
+          "wall_s": 0.48024309999891557,
+          "sampled_rss_peak_bytes": 70729728,
+          "rss_samples": 42,
+          "polling_and_rss_s": 0.007480900036171079,
+          "native_cache_hits": 2,
+          "native_misses_submitted_to_pool": 6,
+          "request_count": 6,
+          "request_body_bytes": 17616,
+          "response_body_bytes": 558,
+          "successful_handler": {
+            "n": 6,
+            "p50_ms": 0.13514999591279775,
+            "p95_ms": 0.16310001956298947
+          }
+        }
+      ],
+      "requests": 13,
+      "successful_http_responses": 11,
+      "request_body_bytes": 38168,
+      "response_body_bytes": 1029,
+      "successful_handler": {
+        "n": 11,
+        "p50_ms": 0.14280001050792634,
+        "p95_ms": 0.16429999959655106
+      },
+      "native_scored_successfully": 8,
+      "native_pass_at_1": 0.0,
+      "matches_cold_B": 8,
+      "scored_tasks_per_s": 5.971121566240237,
+      "cold_B_consistent_tasks_per_s": 5.971121566240237,
+      "sampled_peak_rss_bytes": 70873088,
+      "rss_samples": 114,
+      "timed_observation_s": 0.05505770005402155,
+      "task_results": {
+        "q0": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            },
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-A": "331fa4f2245f5d517b3c6b9c4dd12844eba5b63760e6713bfd770e6ef33f8301",
+            "judge-B": "ee7d4ced2b1b52852ce94db0262ed45f82ab8cefd0c2ed666af31db74d8521f5"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q1": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            },
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-A": "089ac2d3160c9fa3f4f6a8c2ad4cfe3d4fabb06f1238ea7b9a121f391e42f1d4",
+            "judge-B": "2cbad582c2bddf02bf1618bb60565854744b1b2aa78b8f5f74c780e784f67486"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q2": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "correct"
+            },
+            {
+              "phase": 2,
+              "revision": "B",
+              "outcome": "held"
+            },
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-A": "be56ee248912235f64aea489fa8ba1ab237b86a809eaf26c3fd0b0890d0054f4",
+            "judge-B": "a6e707e04d70978e801ce1af185a9ef5d109b0344ab28cdaf4e8875b1a666dc7"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q3": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "A",
+              "outcome": "held"
+            },
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-A": "19d7966fee0acafb7975b97eb5be52e58f7bb826857643f99e012f0228605f7e",
+            "judge-B": "a6defc30c931fb35de9e92afd3f743080df9000b7a5ec086020d8ff01004385f"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q4": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "9a8341908f2748a429b95ca3b6e89c01d22523ddaaf2d897c2cce6f3fd7fb1ed"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q5": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "002688ba6cc7e523cd5886819a57db8607701fe671490065ec0520eb05bdef7f"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q6": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "2428dfbf49fde144b1575bbcb5c3d4803a2ebd5e810d95851584df8940553dd8"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q7": {
+          "wire": [
+            {
+              "phase": 3,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "a479e42d8438c12199c97bf8ec40ca1c6199c6b445e36e4cf8fb93717ef5917e"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        }
+      }
+    },
+    "reference": {
+      "wall_s": 0.516370299999835,
+      "phases": [
+        {
+          "pid": 25592,
+          "returncode": 0,
+          "phase": 1,
+          "revision": "B",
+          "model": "judge-B",
+          "barrier_db_rows": null,
+          "db_rows": 8,
+          "wall_s": 0.49684089998481795,
+          "sampled_rss_peak_bytes": 71471104,
+          "rss_samples": 45,
+          "polling_and_rss_s": 0.002628299902426079,
+          "native_cache_hits": 0,
+          "native_misses_submitted_to_pool": 8,
+          "request_count": 8,
+          "request_body_bytes": 23488,
+          "response_body_bytes": 744,
+          "successful_handler": {
+            "n": 8,
+            "p50_ms": 0.12650000280700624,
+            "p95_ms": 0.1404000213369727
+          }
+        }
+      ],
+      "requests": 8,
+      "successful_http_responses": 8,
+      "request_body_bytes": 23488,
+      "response_body_bytes": 744,
+      "successful_handler": {
+        "n": 8,
+        "p50_ms": 0.12650000280700624,
+        "p95_ms": 0.1404000213369727
+      },
+      "native_scored_successfully": 8,
+      "native_pass_at_1": 0.0,
+      "matches_cold_B": 8,
+      "scored_tasks_per_s": 15.492757813535281,
+      "cold_B_consistent_tasks_per_s": 15.492757813535281,
+      "sampled_peak_rss_bytes": 71471104,
+      "rss_samples": 45,
+      "timed_observation_s": 0.002628299902426079,
+      "task_results": {
+        "q0": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "ee7d4ced2b1b52852ce94db0262ed45f82ab8cefd0c2ed666af31db74d8521f5"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q1": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "2cbad582c2bddf02bf1618bb60565854744b1b2aa78b8f5f74c780e784f67486"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q2": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "a6e707e04d70978e801ce1af185a9ef5d109b0344ab28cdaf4e8875b1a666dc7"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q3": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "a6defc30c931fb35de9e92afd3f743080df9000b7a5ec086020d8ff01004385f"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q4": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "9a8341908f2748a429b95ca3b6e89c01d22523ddaaf2d897c2cce6f3fd7fb1ed"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q5": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "002688ba6cc7e523cd5886819a57db8607701fe671490065ec0520eb05bdef7f"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q6": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "2428dfbf49fde144b1575bbcb5c3d4803a2ebd5e810d95851584df8940553dd8"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        },
+        "q7": {
+          "wire": [
+            {
+              "phase": 1,
+              "revision": "B",
+              "outcome": "wrong"
+            }
+          ],
+          "request_keys": {
+            "judge-B": "a479e42d8438c12199c97bf8ec40ca1c6199c6b445e36e4cf8fb93717ef5917e"
+          },
+          "final_judge_raw": "wrong",
+          "matches_cold_B": true
+        }
+      }
+    }
+  },
+  "total_arm_wall_s": 3.1703274000028614,
+  "raw_files_sha256": {
+    "alias/arm-wall.json": "6f2ec8e876c4b3b71a697d0e4b7c479fab99183e1b163f77d2f19f1fc1adee50",
+    "alias/judge.sqlite3": "d90a6458307250481e4f1fbb62c0ad56e4fc03af86aae32ba95d3f8b98c7680e",
+    "alias/meta.json": "d795294941cea01748d317959627b62d29adf7db4ec93d4b2de987c4ff8c12eb",
+    "alias/phase-1.json": "206e439d628c70340b0c1125564c188eeb5af622bca105727f201ba07e276177",
+    "alias/phase-1.log": "0b7da7faf1d0cf010b87a00e7da94d37e7ca017ccd33a007db30823572c1ee29",
+    "alias/phase-1.sqlite3": "0a9649d5adf2a4286d3270e70e6100797ebf2558e0a9432445cb15664df911d4",
+    "alias/phase-2.json": "b04104057729dfe68b237bd29eca97c864ef18f51696b62c4a84e30e05a90e90",
+    "alias/phase-2.log": "46813d430342ad36c5c1e34a4559a065a8c66090dc0a447987297f90d7531bd8",
+    "alias/phase-2.sqlite3": "864917c3eb8e7d61588c88159e33afdf7ac7fb50fa20d8fe35690d565ba10b51",
+    "alias/phase-3.json": "0cc957155e1cf3ec0d1a035fe330173092b4cba950afd9890446b882cfd552fb",
+    "alias/phase-3.log": "1de153aacc7f4e57728173dc5f90a69b6bbfcb33924a19ed1b0bb6f855acd380",
+    "alias/phase-3.sqlite3": "f9125a4d89d27eefed1bd82960c7589fa4da26740884730644c1f9beeaadf7bb",
+    "alias/raw_rank000.jsonl": "76976c2c35401fb0fab44c1b087c180a7029de59b909345b45b55ac5e15f1394",
+    "alias/scored.jsonl": "d16a7d470cce8ddb049a8d2d77cd1a28554f3e582c7d9adf9d1d0f98f862d36a",
+    "alias/summary.json": "0153e0d19cbf53dec767d6ec05bd33b6ef8174f5ba46664e0a7c3532d53c0f38",
+    "alias/tasks.jsonl": "a685dd14625b9f49504b2a255bbe6f39d58bb2edb8e92d841bc6cf53a5aa3d7f",
+    "environment.json": "ea6bb191042f8185fc9af3957019dc1b2876e6e46445947f48434e3acd512cd5",
+    "http.jsonl": "fcd7b0c192d6dd03d824dedc9baf5e4c91c9266bfd3477f9a0c9dbed131e8d0e",
+    "protocol.json": "6b4d28c6345f4ba429e85cc6a7e3b96546a169d71a1b7b160975e0467e0d5871",
+    "reference/arm-wall.json": "61b2e373e806c96a47a65c8954ea14695692fc278888a1d84b6dbcd15c8e6649",
+    "reference/judge.sqlite3": "97e36c753aca09e9d89e7eee5c658250fe87ea832d4873c42ddcf2742d4f0441",
+    "reference/meta.json": "f5bf3ec570a12b76daf77941dd0a0a51c25b73dc47a9c7583ba48ac50947c2c8",
+    "reference/phase-1.json": "f518be8dfd0d58e5fdc2704ea4fba8cd4918f515a87b12bfadc08f962567b142",
+    "reference/phase-1.log": "0a116c1d76b39ec54f815d302b9fe70d3ac3a3dfd86b61c888e8d2b269c019a2",
+    "reference/phase-1.sqlite3": "68c95ae13dc410e0afdcf5d54d6b3fc56d6755ee1ad5f92abb7f8087345d41b5",
+    "reference/raw_rank000.jsonl": "76976c2c35401fb0fab44c1b087c180a7029de59b909345b45b55ac5e15f1394",
+    "reference/scored.jsonl": "6ffb8791a4ffa428b8f44420f6b46ec7bf065830e4def26aa1ae7eac5e87e121",
+    "reference/summary.json": "f00cf202b331f83e74a12e0fcfd071fcb78457a07dd36ee33c6f82a92f0961cc",
+    "reference/tasks.jsonl": "a685dd14625b9f49504b2a255bbe6f39d58bb2edb8e92d841bc6cf53a5aa3d7f",
+    "sha256.json": "bca746680069e2c955a70f00dec9775c56325034baacfafad276e4bfa557ea39",
+    "versioned/arm-wall.json": "b1832ec0ac603c607dacde9f365238b2d755e166d2a8c60403c8e0a95ed80b7f",
+    "versioned/judge.sqlite3": "2c2b05f2a49585525224216dc9fe58ad21d9d43a8541a02d6ac230e148b547f6",
+    "versioned/meta.json": "9c01b65e793b7f09ee8dc5a30f472a27c334f312d14147257ee17390fbd39744",
+    "versioned/phase-1.json": "8cdb66b77267ac36cc0188cd811a69d7ec22eff157995d3af21d2ab541db39b0",
+    "versioned/phase-1.log": "0b7da7faf1d0cf010b87a00e7da94d37e7ca017ccd33a007db30823572c1ee29",
+    "versioned/phase-1.sqlite3": "2ac903caf335ab592a5489b2f1bbacc13cbf565873efdd12d0e5cdf6cb183a8d",
+    "versioned/phase-2.json": "dfb74d16c3189d4302b44d5f30f20c4635abf7489d22d973f3a4363bf0c5f3db",
+    "versioned/phase-2.log": "0b7da7faf1d0cf010b87a00e7da94d37e7ca017ccd33a007db30823572c1ee29",
+    "versioned/phase-2.sqlite3": "0a254f7c5b85d364a82022764c3ba3a31c195f1502b55d3af30eee9ec180bd47",
+    "versioned/phase-3.json": "ec2780237e93fcad83ba19f9fda18d1ab548caec71bb9cd5dd470630c156e501",
+    "versioned/phase-3.log": "c022a0784099cc4d077c7e4ee132f048828b35ea80871802a6843cbb819bc608",
+    "versioned/phase-3.sqlite3": "c821c886d02e27d8f9b2c78e46dd52d3bbd89bf8b958777cf30153b9a178c64a",
+    "versioned/raw_rank000.jsonl": "76976c2c35401fb0fab44c1b087c180a7029de59b909345b45b55ac5e15f1394",
+    "versioned/scored.jsonl": "6ffb8791a4ffa428b8f44420f6b46ec7bf065830e4def26aa1ae7eac5e87e121",
+    "versioned/summary.json": "f00cf202b331f83e74a12e0fcfd071fcb78457a07dd36ee33c6f82a92f0961cc",
+    "versioned/tasks.jsonl": "a685dd14625b9f49504b2a255bbe6f39d58bb2edb8e92d841bc6cf53a5aa3d7f"
+  }
+}

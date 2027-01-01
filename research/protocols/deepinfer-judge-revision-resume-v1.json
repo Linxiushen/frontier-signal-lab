@@ -1,0 +1,28 @@
+{
+  "id": "deepinfer-judge-revision-resume-v1",
+  "hypothesis": "H4",
+  "question": "If a grading service changes behavior after an interrupted run, which completed verdicts does the resumed scorer select?",
+  "input": {
+    "repository": "https://github.com/deepseek-ai/DeepInfer",
+    "proposed_change": "https://github.com/deepseek-ai/DeepInfer/pull/340",
+    "commit": "400cfd73a8cb59d08b5afa4a50fbc27aa759eed9",
+    "caller": "eval/score.py --judge llm --judge-concurrency 1 --resume-judge",
+    "integration": "Unmodified native scorer, SQLite reply checkpoint, local HTTP chat/completions server",
+    "mechanism": "The caller keys each usable reply by rollout identity, protocol, endpoint and rendered request. A reused provider alias can resolve to a different evaluator across two scoring processes."
+  },
+  "workload": {
+    "seed": 0,
+    "dataset": "Eight fixed synthetic AIME records q0 through q7 in numeric order, one completed rollout each. Neither the questions nor the rule scores change.",
+    "service": "Revision A responds correct for all eight, B responds wrong for all eight. These deliberate sentinel values identify the evaluator revision. They are not model-quality judgments.",
+    "order": ["alias", "versioned", "reference"],
+    "arms": "Alias uses judge-alias throughout. Versioned uses judge-A for A, judge-B for B. One endpoint and one database per resumed arm, identical inputs. The independent cold reference uses B and a fresh database.",
+    "restart": "Kill the scorer in phase one after 3 new replies have committed, with the next HTTP request held before response. Switch to B. Kill phase two after 2 more replies commit, again holding the next request. Phase three completes. No request gets an automatic HTTP retry. The cold reference runs once.",
+    "budget": "One run per arm, 8 reported items each, at most 16 HTTP requests per arm, 30 s per process, 180 s total, 512 MiB sampled controller plus child RSS limit, one client worker. Local loopback only. A failure or timeout ends the trial and retains partial results."
+  },
+  "endpoints": {
+    "primary": "Per-task equality of final correct and judge_raw against a cold B run with 8/8 covered. Consistency criterion is all 8 equal. Alias predicted to fail with precisely 3 stale A verdicts and 5 B. Versioned predicted to pass with 8 B.",
+    "execution": "Each interrupted arm must have three distinct PIDs and two confirmed non-success terminations after the request barrier; snapshots should contain 3,5,8 (alias) and 3,5,11 (versioned) SQLite rows. Predicted HTTP arrivals including the two withheld requests: 10 for alias, 13 for versioned, 8 for clean B.",
+    "cost": "Report completed final tasks and B-consistent tasks per total arm second; individual phase wall times, median and nearest-rank p95 successful loopback service time, sampled combined RSS and sample count, request/response body bytes, timed observer work. Single ordered runs are descriptive only.",
+    "scope": "One machine, genuine scorer and process kills, deterministic local service, synthetic saved rollouts. No model inference, sealed quality assessment, provider billing, multi-node guarantees or adoption evidence."
+  }
+}

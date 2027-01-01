@@ -1,0 +1,230 @@
+{
+  "protocol_id": "relay-commit-cut-v1",
+  "hypothesis": "H2",
+  "pass_utc": "2027-01-01T19:02:59Z",
+  "protocol_commit": "162b63bfc3598c9e41de672b199159eab79681d4",
+  "frozen_execution_commit": "3b6d211427e535c4f190bbf9dd408c94f5d1a373",
+  "input_git_blob_contents_sha256": {
+    "research/protocols/relay-commit-cut-v1.json": "dcb43ead41a785a8f5c85e0e6dba24ddf938a4917c1939ee71ced348423e4601",
+    "experiments/relay_commit_cut.py": "c9237ce3a80724c8fa37eb6105ec86a431cebc6266cf7f12e50624d372be25f5",
+    "experiments/audit_relay_commit_cut.py": "54f26d26149a19ed805a8e989d44b369250960e075357f2d238b1314c911d5ed",
+    "experiments/relay_reply_recovery.py": "ad353c6a247468ce38e81bf3cda543b34cc2c2d3de1fd5d4275ab84db7435531",
+    "experiments/relay_restart_admission.py": "100f9cdae8963a93fa3885eb0833c76d24e35961b9580cc89a5b23fe865141be"
+  },
+  "runtime_pr": "https://github.com/Linxiushen/relay-harness/pull/8",
+  "runtime_environment": {
+    "relay": "5c3cae5a4e789656203dd7d7412a010a8841388b",
+    "python": "3.12.13 (main, Jul 23 2026, 14:44:57) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "sqlite": "3.53.1",
+    "psutil": "7.2.2"
+  },
+  "workload": {
+    "arm_order": [
+      "commit-first",
+      "exit-first"
+    ],
+    "executions_per_arm": 1,
+    "sessions_per_arm": 2,
+    "forced_restarts_per_arm": 2,
+    "first_write_hold_after_native_return_s": 6.0,
+    "transport": "native adapter to deterministic loopback peer",
+    "rng_seed": null,
+    "seed_note": "Fixed text and target request ID; Relay allocates fresh session IDs."
+  },
+  "evidence": {
+    "verified_raw_file_count": 27,
+    "raw_manifest_sha256": "ea60dfeb5272f3917cc901706f634d367389f5bfc55a0263a548c3ff5a620018",
+    "audit_stdout_file_sha256": "ba9dddedb1964abaff755f4497c34f88f96270d4f52e0b3832b8066023d1c4a7",
+    "raw_file_sha256": {
+      "commit-first/after-first-exit.sqlite": "665e2544494b7e4f5cf22e39774412142ef57c853de088fb2bb399bfee8ec53f",
+      "commit-first/before-second-exit.sqlite": "573bd178d37d8dd31d1ad484cb3c2ba568847c49d1e7305473bed51a88f36767",
+      "commit-first/final.sqlite": "573bd178d37d8dd31d1ad484cb3c2ba568847c49d1e7305473bed51a88f36767",
+      "commit-first/metrics.json": "b813806479508511c8e2a04c6ab5223ca04b72cfd379b495021f0443c96a5b9a",
+      "commit-first/relay.sqlite": "12c971cb54f077e899f9080ef3ad9888f6aca0c39284015c3f8b101ac5da6551",
+      "commit-first/relay.sqlite.lock": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "commit-first/stderr-1.log": "0dadeba12ee36c402067022580945435ca8dd12a488c2e5f07031067e982493a",
+      "commit-first/stderr-2.log": "c24c57852c5dafcc18cb5f876963f2e976f0348752b1f08aad7f75bccaebd384",
+      "commit-first/stderr-3.log": "40b7e20bac5d21bd279bf1b055f6d8edf88694c330bb0bd9558d6b9ccc76fbd9",
+      "commit-first/stdout-1.log": "6069df38bbcb36b2bfbbd0104acc15f30fce4f980f44eb8f0135434b695d00d4",
+      "commit-first/stdout-2.log": "c81d9fa2a01d0a70c8b6a724e45971f33f548a289bb580a33e7318b3d0afaad9",
+      "commit-first/stdout-3.log": "e5b9f5d2d6b6cf10308e2ec3ec60a18b9dc6683010083f1b54e439e34df1baf8",
+      "commit-first/trace.json": "a93025efa0f2cb34a69d0af45ea2f60b9496389410733238432e099435bade16",
+      "environment.json": "c032a82bb8172adba4b883d0d158e7ec42330b19a367e90b1c4114a0e536095f",
+      "exit-first/after-first-exit.sqlite": "465c566e135bd634dd6610a819f6918420908d89f48d2390fd8a453c6d9a371d",
+      "exit-first/before-second-exit.sqlite": "60cbca15904747d552f5d567d0717f2fa8adda6751f318ce618febc15ce34ce1",
+      "exit-first/final.sqlite": "4da46690b037bacf17d0eaff8813a23f8c898b7d11fc5e1a4295846c7cc7f618",
+      "exit-first/metrics.json": "a59218954796ec5bc0dacd02656094148a9ff891945d2188f19929be3dd3da7a",
+      "exit-first/relay.sqlite": "24fb767032209d20306c560e7ebb4f236915a7920c2f1886e4131b6573220130",
+      "exit-first/relay.sqlite.lock": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "exit-first/stderr-1.log": "8f6f572c723f4f02cff2febeff99125770c113e9a41dda9d3a0855e797da237b",
+      "exit-first/stderr-2.log": "51b2f0734ba4ff0c6d22d1c8dc44451039ebe0fc1b73f1ca5f207d2d99dc10a0",
+      "exit-first/stderr-3.log": "9447b45cf6759873ca0d480ca3896613cf3cdafae8fd9db3ecfab66e67addde3",
+      "exit-first/stdout-1.log": "375bd72eed0cb37a824a9925fdeb04b37226e5460c8f79ae8e040468ee64a149",
+      "exit-first/stdout-2.log": "e62b4617c7036c3d7c52e7332e46bfb1d63fcfb39f651dcd838d0fd187942cdf",
+      "exit-first/stdout-3.log": "78abf13e220ff9b942bdb84105c89b5c6ea6318e5188f1222df2ac9ce4f1f890",
+      "exit-first/trace.json": "cff0d5697ffbac5beeb8a533549bc43ffd5b4b93d118ccc77a6c3594586b24f5"
+    }
+  },
+  "arms": {
+    "commit-first": {
+      "audited": {
+        "snapshots": {
+          "after-first-exit": {
+            "state": "done",
+            "attempt": 1,
+            "reply": "receipt-1"
+          },
+          "before-second-exit": {
+            "state": "done",
+            "attempt": 1,
+            "reply": "receipt-1"
+          },
+          "final": {
+            "state": "done",
+            "attempt": 1,
+            "reply": "receipt-1"
+          }
+        },
+        "provider_calls": 1,
+        "provider_request_sha256": "e4e5c514292a994d781a3fd69f1f3657f6fb9117e68a52b38d2fe14a7501c80a",
+        "first_reply_survived": true,
+        "denied_automatic_dispatches": 0,
+        "wall_s": 7.208384,
+        "final_turns_per_s": 0.13872734859852084,
+        "http_operations": 22,
+        "e2e_first_visible_s": 6.2382831,
+        "e2e_final_confirmed_s": 6.8701165,
+        "http_p50_ms": 10.5279,
+        "http_p95_ms": 22.7667,
+        "rss_samples": 230,
+        "peak_rss_bytes": 64811008,
+        "body_bytes": {
+          "relay_received": 1024,
+          "relay_sent": 5651,
+          "provider_received": 475,
+          "provider_sent": 77
+        },
+        "sampler_cpu_ms": 0.0,
+        "backup_wall_ms": 27.0414,
+        "trace_write_ms": 1.6011
+      },
+      "target_turn_id": 2,
+      "stable_request_id": "34179963866e4666a0654bb88140759b",
+      "cut_ms_from_confirmed_send": {
+        "acquired": 95.6937,
+        "adapter_return": 96.2362,
+        "released": 6161.1648,
+        "first_kill": 6238.3181,
+        "first_process_exit": 6243.9783,
+        "during_lock_get_start": 6146.2111
+      },
+      "process_epochs": [
+        {
+          "epoch": 1,
+          "pid": 19964,
+          "forced_kill": true,
+          "exit_code": 1
+        },
+        {
+          "epoch": 2,
+          "pid": 29504,
+          "forced_kill": true,
+          "exit_code": 1
+        },
+        {
+          "epoch": 3,
+          "pid": 19840,
+          "forced_kill": false,
+          "exit_code": 1
+        }
+      ],
+      "provider_arrivals_ms_from_confirmed_send": [
+        82.717
+      ]
+    },
+    "exit-first": {
+      "audited": {
+        "snapshots": {
+          "after-first-exit": {
+            "state": "pending",
+            "attempt": 1,
+            "reply": null
+          },
+          "before-second-exit": {
+            "state": "failed",
+            "attempt": 1,
+            "reply": null
+          },
+          "final": {
+            "state": "done",
+            "attempt": 2,
+            "reply": "receipt-2"
+          }
+        },
+        "provider_calls": 2,
+        "provider_request_sha256": "e4e5c514292a994d781a3fd69f1f3657f6fb9117e68a52b38d2fe14a7501c80a",
+        "first_reply_survived": false,
+        "denied_automatic_dispatches": 0,
+        "wall_s": 7.2513116,
+        "final_turns_per_s": 0.13790608584521455,
+        "http_operations": 22,
+        "e2e_first_visible_s": 6.8700635,
+        "e2e_final_confirmed_s": 6.8700635,
+        "http_p50_ms": 3.7587,
+        "http_p95_ms": 35.0382,
+        "rss_samples": 232,
+        "peak_rss_bytes": 65552384,
+        "body_bytes": {
+          "relay_received": 1061,
+          "relay_sent": 5271,
+          "provider_received": 950,
+          "provider_sent": 154
+        },
+        "sampler_cpu_ms": 0.0,
+        "backup_wall_ms": 28.3007,
+        "trace_write_ms": 1.6235
+      },
+      "target_turn_id": 2,
+      "stable_request_id": "34179963866e4666a0654bb88140759b",
+      "cut_ms_from_confirmed_send": {
+        "acquired": 93.7202,
+        "adapter_return": 94.2714,
+        "released": 6153.3169,
+        "first_kill": 6147.4577,
+        "first_process_exit": 6153.13,
+        "during_lock_get_start": 6144.8299
+      },
+      "process_epochs": [
+        {
+          "epoch": 1,
+          "pid": 30540,
+          "forced_kill": true,
+          "exit_code": 1
+        },
+        {
+          "epoch": 2,
+          "pid": 18988,
+          "forced_kill": true,
+          "exit_code": 1
+        },
+        {
+          "epoch": 3,
+          "pid": 21024,
+          "forced_kill": false,
+          "exit_code": 1
+        }
+      ],
+      "provider_arrivals_ms_from_confirmed_send": [
+        82.0506,
+        6845.1669
+      ]
+    }
+  },
+  "interpretation": {
+    "original_reply_durable_if_exit_before_release": false,
+    "bounded_observation": "The first answer was observed returning from the native adapter in each arm. During the writer hold the target remained pending. Internal SQLite retry events were not instrumented.",
+    "clock": "Sampler CPU time was 0.0 ms at the available thread-clock resolution in both arms. Polling, backups and trace writes incur overhead.",
+    "scope": "One ordered pair on a single host with a loopback provider. No inference or paid provider traffic. RSS is sampled. HTTP bytes exclude headers."
+  }
+}

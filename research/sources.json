@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "created_at": "2026-10-15T10:17:36Z",
-  "last_updated_at": "2027-01-01T11:13:50.853622+00:00",
-  "observation_note": "OpenClaw's native resend test performs its second restart after the turn completes. Its PR author also describes a case where both restarts occur before completion.",
+  "last_updated_at": "2027-01-01T13:21:01.578130+00:00",
+  "observation_note": "Added the pinned DeepInfer judge-checkpoint proposal and the results of the two-restart evaluator-version study.",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
@@ -10290,6 +10290,20 @@
       ],
       "scientific_status_change": false,
       "dedupe_key": "https://github.com/openclaw/openclaw/pull/238366@72918e64a650a7b5a3cfe906b438e8b7ab20a889"
+    },
+    {
+      "id": "deepinfer-judge-revision-resume-340",
+      "type": "upstream_proposal_and_pinned_local_integration",
+      "author": "AEGO-WRJ",
+      "url": "https://github.com/deepseek-ai/DeepInfer/pull/340",
+      "head": "400cfd73a8cb59d08b5afa4a50fbc27aa759eed9",
+      "recorded_at": "2027-01-01T13:21:01.578130+00:00",
+      "status_at_review": "open",
+      "fact": "The proposed opt-in scorer caches usable replies under the rollout ID, judge protocol, endpoint and rendered request payload. The payload includes the requested model name.",
+      "local_measurement": "On one Windows CPU host with a deterministic loopback judge, two mid-score process terminations left three A verdicts in the final eight when the served revision changed to B under the same model name. With distinct version names all eight matched a fresh B run.",
+      "interpretation": "Naming the served revision in the request distinguished these fixture checkpoints. The study does not estimate model quality or how often aliases change.",
+      "local_report": "results/deepinfer-judge-revision-resume-v1/report.md",
+      "dedupe_key": "https://github.com/deepseek-ai/DeepInfer/pull/340@400cfd73a8cb59d08b5afa4a50fbc27aa759eed9"
     }
   ],
   "previous_observation_notes": [
@@ -10432,7 +10446,8 @@
     "2026-11-10T04:10:08.074950+00:00",
     "2026-11-10T06:21:52.562400+00:00",
     "2026-11-12T04:37:48.221272+00:00",
-    "2026-11-12T08:50:52.287985+00:00"
+    "2026-11-12T08:50:52.287985+00:00",
+    "2027-01-01T11:13:50.853622+00:00"
   ],
   "observation_note_history": [
     {
@@ -10455,6 +10470,10 @@
     {
       "last_updated_at": "2026-11-12T08:50:52.287985+00:00",
       "observation_note": "Preserved all249prior source objects. Added one pinned actual Verifiers EvalClient cache-transform/source and open3162 correction review;13complete blobs, zero tests/native/model/science or dependency adoption. Existing science/resource gates unchanged; no new observer prerequisite."
+    },
+    {
+      "last_updated_at": "2027-01-01T11:13:50.853622+00:00",
+      "observation_note": "OpenClaw's native resend test performs its second restart after the turn completes. Its PR author also describes a case where both restarts occur before completion."
     }
   ]
 }

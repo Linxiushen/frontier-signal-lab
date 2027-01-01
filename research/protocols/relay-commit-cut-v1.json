@@ -1,0 +1,41 @@
+{
+  "id": "relay-commit-cut-v1",
+  "hypothesis": "H2",
+  "question": "When an operator stops Relay while a completed provider reply is waiting for SQLite, which answer survives two process restarts, and what prevents a second paid dispatch while the provider key is unavailable?",
+  "caller": {
+    "url": "https://github.com/Linxiushen/relay-harness/pull/8",
+    "revision": "5c3cae5a4e789656203dd7d7412a010a8841388b",
+    "integration": "One actual Relay CLI process and its public HTTP routes, native provider adapter redirected to a local peer, one SQLite database, two sessions. Observe return from the real provider adapter before varying the cut.",
+    "scale": "Contention that outlasts SQLite's five-second timeout keeps a completed result and worker slot in process memory. A process replacement can resubmit already executed work."
+  },
+  "design": {
+    "arms": [
+      "commit-first",
+      "exit-first"
+    ],
+    "history": "First complete a demo turn in the target session. Request one DeepSeek turn with recent history; first omit cross-provider consent (409), then explicitly supply it. Fixed synthetic prompts and stable request IDs, no random model, no external network.",
+    "epoch1": "Once first provider call arrives hold BEGIN IMMEDIATE before delivering receipt-1. Await a worker marker after the native provider adapter returns, hold the writer another 6.0 seconds and observe pending by public GET. In commit-first release writer and observe done before force-kill; in exit-first force-kill before releasing the writer. Back up the database after exit and after writer release.",
+    "epoch2": "Restart with the same database and no provider key. Replay the initial send (original identity); submit an explicit retry with matching attempt. Expect 400 when retrying a failed turn without a key, 409 if already done. Complete a demo turn in the independent session, then force-kill. No new provider arrival allowed.",
+    "epoch3": "Reopen with a loopback fixture credential. Replay original request, check stale attempt and unconfirmed retry (409). Only exit-first is eligible for explicitly confirmed retry. Both target turns must end done; the independent session must show no target history. Capture SQLite after this phase.",
+    "expected": "commit-first retains receipt-1 (attempt 1, one request). exit-first loses the first completed reply, recovers as failed, and retains only receipt-2 after confirmed retry (attempt 2, two identical provider request bodies). The keyless restart and identity replays must cause no extra provider effects."
+  },
+  "acceptance": {
+    "durability": "Count exactly one final target turn matching the stable request ID, the surviving receipt and its attempt. Original-answer durability passes only if receipt-1 is still attached at epoch 3 without another dispatch.",
+    "authorization": "Zero dispatches on either replay, absent cross-provider consent, denied stale or unconfirmed retry and keyless retry. Inspect both repeated HTTP request bodies for exactly the approved prior turn plus target question.",
+    "liveness": "Two actual forced process exits per arm and three distinct native process IDs. Verify same database across restarts and the independent demo turn completed in epoch two. Audit independently from HTTP bodies, adapter receipts, SQLite snapshots and process timeline."
+  },
+  "resources": {
+    "order": "Run commit-first then exit-first once each. No rerun or parameter rescue after observing the result.",
+    "per_arm": {
+      "seconds": 120,
+      "sampled_controller_plus_relay_rss_bytes": 536870912,
+      "provider_arrivals": 2,
+      "public_http_exchanges": 160,
+      "active_target_turns": 1,
+      "sessions": 2,
+      "processes": 3
+    },
+    "transport": "Loopback, native provider format and deterministic fixture text. CPU, local SQLite. No GPU, model inference or vendor billing.",
+    "metrics": "Report correct final targets per arm-second, original-reply yield, end-to-end time from send to final answer, HTTP p50/p95, combined sampled RSS and sample count, payload bytes, RSS sampling CPU, snapshot wall time and trace-write time. Single ordered pair, no population-level timing inference."
+  }
+}

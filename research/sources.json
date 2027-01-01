@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "created_at": "2026-10-15T10:17:36Z",
-  "last_updated_at": "2026-11-12T08:50:52.287985+00:00",
-  "observation_note": "Preserved all249prior source objects. Added one pinned actual Verifiers EvalClient cache-transform/source and open3162 correction review;13complete blobs, zero tests/native/model/science or dependency adoption. Existing science/resource gates unchanged; no new observer prerequisite.",
+  "last_updated_at": "2027-01-01T11:13:50.853622+00:00",
+  "observation_note": "OpenClaw's native resend test performs its second restart after the turn completes. Its PR author also describes a case where both restarts occur before completion.",
   "timezone": "Asia/Shanghai",
   "sources": [
     {
@@ -10254,6 +10254,42 @@
       ],
       "scientific_status_change": false,
       "dedupe_key": "https://github.com/PrimeIntellect-ai/verifiers/pull/3161@feb60ab752d7b3215bc6af5651589bb8261da3d8"
+    },
+    {
+      "id": "openclaw-agent-resend-two-in-turn-restarts-238366",
+      "url": "https://github.com/openclaw/openclaw/pull/238366",
+      "type": "merged_runtime_source_review",
+      "author": "obviyus",
+      "published_at": "2027-01-01T10:56:24Z",
+      "published_at_kind": "PR merged_at",
+      "recorded_at": "2027-01-01T11:13:50.853622+00:00",
+      "license": "MIT",
+      "primary_evidence": {
+        "merge_commit": "https://github.com/openclaw/openclaw/commit/72918e64a650a7b5a3cfe906b438e8b7ab20a889",
+        "native_test": "https://github.com/openclaw/openclaw/blob/58987c5e5711f0e3706952aa910497e98007ec5f/test/gateway-saved-message-restart.e2e.test.ts#L299-L343",
+        "reply_lookup": "https://github.com/openclaw/openclaw/blob/58987c5e5711f0e3706952aa910497e98007ec5f/src/gateway/agent-turn/agent-committed-reply.ts#L15-L54",
+        "platform_guard": "https://github.com/openclaw/openclaw/blob/58987c5e5711f0e3706952aa910497e98007ec5f/test/gateway-saved-message-restart.e2e.test.ts#L217-L218",
+        "local_execution": false
+      },
+      "fact": [
+        "The native gateway test restarts with the input queued, releases the held request, then checks that agent.wait returned ok and the pending input is gone. Only then does it restart again and assert that resending the same input and key returns the saved reply."
+      ],
+      "author_report": [
+        "The author tested a real Gateway with the built-in runtime and a stand-in CLI runtime. The PR describes a remaining case where two Gateway restarts during one unfinished turn can make the client report interruption even though the reply is in the chat."
+      ],
+      "our_inference": "A recovery test for this caller needs to place both restarts before the same turn finishes and compare the client result with the durable reply.",
+      "engineering": {
+        "caller": "openclaw agent resending an input with its original idempotency key following a clean, reasonless WebSocket close (1000).",
+        "scale_bottleneck": "Each resend can scan up to 20 transcript pages of 100 messages to recover the reply. Concurrent resends could multiply that read work. No latency or throughput was measured.",
+        "integration": "The Gateway handles the resent agent request and reads the reply attributed to its committed input from session history.",
+        "future_acceptance": "Use one input, one idempotency key, a plain-text reply and a fixed timeout. Record the three Gateway process identities and verify that both restarts precede completion of that turn. Count exactly one saved user input and one execution of its tool effect. Within the timeout, the same-key resend must return ok with the text saved for that turn.",
+        "validation_tier": "Author report and source inspection. The named native test skips Windows and was not run in this review."
+      },
+      "limits": [
+        "No local Gateway reproduction or model run. The Relay restart experiment measured concurrent downstream requests in a separate runtime."
+      ],
+      "scientific_status_change": false,
+      "dedupe_key": "https://github.com/openclaw/openclaw/pull/238366@72918e64a650a7b5a3cfe906b438e8b7ab20a889"
     }
   ],
   "previous_observation_notes": [
@@ -10395,7 +10431,8 @@
     "2026-11-09T10:02:21.876496+00:00",
     "2026-11-10T04:10:08.074950+00:00",
     "2026-11-10T06:21:52.562400+00:00",
-    "2026-11-12T04:37:48.221272+00:00"
+    "2026-11-12T04:37:48.221272+00:00",
+    "2026-11-12T08:50:52.287985+00:00"
   ],
   "observation_note_history": [
     {
@@ -10414,6 +10451,10 @@
       "last_updated_at": "2026-11-12T02:56:31.191126+00:00",
       "observation_note": "Preserved247prior source objects exactly. Added one pinned open draft Verifiers scoring-session proposal after complete author-body/15changed-patch review. Author238unit/9Prime/181rubric claims remain unreplicated; no source-review local execution, dependency adoption, new freeze or scientific gate change."
     },
-    "Preserved all248prior source objects exactly. Proposed one pinned OpenClaw RPC-writer/final-delivery custody source after11complete unified patches and new test-design review; zero complete existing-source versions, localtests/native/model/science or restart execution. Source-only evidence, no dependency adoption, new freeze or H1-H4/gate change."
+    "Preserved all248prior source objects exactly. Proposed one pinned OpenClaw RPC-writer/final-delivery custody source after11complete unified patches and new test-design review; zero complete existing-source versions, localtests/native/model/science or restart execution. Source-only evidence, no dependency adoption, new freeze or H1-H4/gate change.",
+    {
+      "last_updated_at": "2026-11-12T08:50:52.287985+00:00",
+      "observation_note": "Preserved all249prior source objects. Added one pinned actual Verifiers EvalClient cache-transform/source and open3162 correction review;13complete blobs, zero tests/native/model/science or dependency adoption. Existing science/resource gates unchanged; no new observer prerequisite."
+    }
   ]
 }

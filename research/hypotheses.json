@@ -1008,7 +1008,8 @@
         "pi-native-scoped-http-effect-two-reopen-slice",
         "pi-native-concurrent-admission-http-frozen-audit-failure",
         "pi-native-scoped-v2-generation-http-two-reopen-slice",
-        "pi-native-receipt-monotonic-recovery-overlap-two-reopen-slice"
+        "pi-native-receipt-monotonic-recovery-overlap-two-reopen-slice",
+        "openclaw-agent-resend-two-in-turn-restarts-238366"
       ],
       "status": "native_public_recovery_receipt_overlap_faux_two_reopen_slice_passed_finite_gate_closed",
       "experiment": "experiments/recovery_contract_probe.py",
@@ -1042,11 +1043,11 @@
         "research/2026-10-19-shutdown-admission-and-recovery-authority.md"
       ],
       "latest_source_review": {
-        "source_id": "openclaw-chat-payload-hook-cancellation-landed-191090",
-        "record": "research/2026-11-02-payload-hook-cancellation.md",
+        "source_id": "openclaw-agent-resend-two-in-turn-restarts-238366",
+        "record": "research/sources.json",
         "status": "landed_source_test_design_only",
         "local_upstream_execution": false,
-        "scope": "Caller abort can finish while optional retained hook work remains; author mock-fetch tests are separate from this project native HTTP experiment."
+        "scope": "For the openclaw agent resend path, check that both Gateway restarts precede terminal persistence for one turn, one tool effect is committed, and the client receives that turn's saved reply before its deadline."
       },
       "previous_source_reviews": [
         {
@@ -1195,6 +1196,13 @@
           "local_upstream_execution": false,
           "observation": "OpenClaw #188920 is a concrete upstream repair for releasing Gateway ownership/state admission before accepted persistence finalizers settle. It changes the H2 shutdown-custody failure criteria, while leaving agent-database reopen, provider effects, current authority, bounded admission and two-restart proof unmet.",
           "next_falsifiable_gate": "Pin one authentic packaged H2 runtime and its complete lifecycle/session/provider closure. Hold accepted finalizers beyond the diagnostic grace, exercise pre-entry cancellation and already-started durable writes, then verify exact lock/state/agent-database custody, current authority, once-only effects, bounded settlement and two process restarts with healthy/refused/revoked controls. Keep the upstream source and CI claims separate from local execution."
+        },
+        {
+          "source_id": "openclaw-chat-payload-hook-cancellation-landed-191090",
+          "record": "research/2026-11-02-payload-hook-cancellation.md",
+          "status": "landed_source_test_design_only",
+          "local_upstream_execution": false,
+          "scope": "Caller abort can finish while optional retained hook work remains; author mock-fetch tests are separate from this project native HTTP experiment."
         }
       ],
       "latest_local_primitive_result": {
@@ -2144,7 +2152,7 @@
       }
     }
   ],
-  "last_updated_at": "2026-11-05T15:21:50.009431+00:00",
+  "last_updated_at": "2027-01-01T11:13:50.853622+00:00",
   "last_updated_at_history": [
     "2026-11-02T09:30:14.531327+00:00",
     "2026-11-02T11:26:54.797285+00:00",
@@ -2154,6 +2162,7 @@
     "2026-11-03T03:40:48.285914+00:00",
     "2026-11-03T09:37:45.336853+00:00",
     "2026-11-03T13:51:31.699075+00:00",
-    "2026-11-05T03:15:00.762716+00:00"
+    "2026-11-05T03:15:00.762716+00:00",
+    "2026-11-05T15:21:50.009431+00:00"
   ]
 }

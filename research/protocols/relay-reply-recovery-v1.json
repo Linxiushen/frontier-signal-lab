@@ -1,0 +1,22 @@
+{
+  "id": "relay-reply-recovery-v1",
+  "hypothesis": "H2",
+  "question": "After the model service has returned a complete reply, can ordinary SQLite writer contention leave a Relay turn pending until restart? What happens to already completed provider calls when the user explicitly retries after two restarts?",
+  "caller": "The public Relay Harness HTTP send and retry endpoints, DeepSeek chat-completions adapter and SQLite worker completion transaction at 338b4f230733278460781b2b05c9b0b368d75ca5.",
+  "reason": "The earlier restart-admission experiment examined work still running at the peer after disconnection. This experiment gates the durable local write after the peer has already completed the reply. The model-adapter output, turn receipt and restart transition have different completion times.",
+  "upstream_reference": "https://github.com/Linxiushen/relay-harness/blob/338b4f230733278460781b2b05c9b0b368d75ca5/relay.py",
+  "prior_result": "https://github.com/Linxiushen/frontier-signal-lab/blob/040c1fec3bf33dc057f99f4ab242e52899d4bbf9/results/relay-restart-admission-v1/report.md",
+  "workload": "Two sequential arms, control then blocked. Each has a fresh SQLite file, one target conversation, one independent local-demo conversation, one stable initial target request, three successive Relay processes and two forced terminations. Use the unmodified CLI with only its provider endpoint redirected to loopback. The local peer records exact payloads, counts each completed request and returns a distinct numbered reply. The peer never deduplicates requests.",
+  "intervention": "Accept the target, hold its peer reply, and acquire BEGIN IMMEDIATE on the same database using a separate SQLite connection. In control, release the writer before delivering the first reply. In blocked, deliver replies 1 and 2 while retaining the writer until the native worker raises a SQLite write timeout. Release the writer, observe state after a one-second settle, and kill the process. Let reply 3 persist without a competing writer. A completed control turn is replayed across restarts without a fresh submission.",
+  "acceptance": [
+    "Two force-kill/reopen transitions in each arm, with distinct child processes, the same logical turn ID per arm and successful independent demo work in each process.",
+    "Control returns one remote reply; the durable target stays done at attempt 1 with that reply across the two restarts.",
+    "Blocked has two backend responses followed by native database-is-locked errors on the terminal worker write. After release and the settle interval, the target remains pending without a saved reply. Reopening changes it to failed with the previous attempt number.",
+    "Replaying the original request ID, reopening, and unconfirmed or stale retries do not execute the provider. Confirmed retries after each failure advance the attempt and trigger a new call. The final turn is done at attempt 3 containing only the third numbered reply.",
+    "All three blocked provider request bodies have identical content. The comparison counts completed loopback replies and separately reports durable answers; it makes no claim about vendor idempotency or charges."
+  ],
+  "metrics": "Record HTTP status, timing and JSON entity sizes, remote request and response bodies, per-attempt native terminal state, process exits and raw stderr, pre-kill/post-reopen/final SQLite views, useful completions per arm-second, and latency samples with denominators. Record sampled combined process RSS and observation cost. End-to-end timings include imposed waits and restarts; one ordered pair is descriptive.",
+  "limits": "Single local machine, one writer fixture, one target and one demo session per arm, at most three remote calls per arm. Use loopback only and synthetic provider credentials. The ceiling is 120 seconds per arm, 10 seconds per write-error barrier and 512 MiB combined sampled RSS. No model, API purchase, GPU, tenant data or production service.",
+  "randomness": "No randomized model or data sampling. Replays use the same target body and request ID within each arm. Numbered replies, fixed arm order, writer ordering and restart positions determine the expected outcome. OS identifiers and timing may vary.",
+  "stop": "Run the frozen pair once. Keep raw artifacts and report a failed or incomplete arm if a safety limit, fixture, native process or independent audit fails. Do not change thresholds or rerun after seeing the result."
+}

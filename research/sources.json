@@ -10304,6 +10304,60 @@
       "interpretation": "Naming the served revision in the request distinguished these fixture checkpoints. The study does not estimate model quality or how often aliases change.",
       "local_report": "results/deepinfer-judge-revision-resume-v1/report.md",
       "dedupe_key": "https://github.com/deepseek-ai/DeepInfer/pull/340@400cfd73a8cb59d08b5afa4a50fbc27aa759eed9"
+    },
+    {
+      "id": "openclaw-claude-cli-live-cap-237983",
+      "url": "https://github.com/openclaw/openclaw/pull/237983",
+      "published_at": "2027-01-01T15:00:25Z",
+      "recorded_at": "2027-01-01T15:13:48.101289+00:00",
+      "type": "merged_runtime_change_and_author_reported_gateway_run",
+      "author": "roboclaw-bot",
+      "license": "MIT",
+      "fact": "OpenClaw's Gateway reads agents.defaults.cliLiveSessionMax from the current runtime configuration when reserving a live Claude CLI slot. The registry counts live sessions, starts, exiting processes, unconfirmed exits and unconfirmed startups. A smaller cap makes new starts wait while active turns can finish. The waiting list is separate from the occupied-slot count.",
+      "author_report": "At cap 2, three concurrent turns reached two running peers and one waiter. After release all three had one matching reply. The author reported this separately for the chat and agent Gateway entry points using a controlled local Claude CLI peer.",
+      "project_inference": "H2 now has a native caller for separating local process occupancy, blocked callers and provider work after disconnect. The observed live-slot ceiling alone does not give a bound on the waiting population or a durable provider-side reservation.",
+      "limitations": "Reviewed merged source, four file identities and the author's fixture description. No local Gateway run, live Claude request, restart experiment, measured memory bound or throughput comparison this pass.",
+      "engineering": {
+        "caller": "Gateway chat and agent routes to the Claude CLI live-session registry",
+        "load_and_bottleneck": "Multiple foreground and background sessions waiting to start a CLI peer as the configured process cap changes.",
+        "candidate_acceptance": "A future preregistration would count waiting calls, local CLI PIDs, client outcomes and peer-observed work separately across cap changes, cancellation and two Gateway restarts. The existing single-process 3-request trace supplies the control.",
+        "validation": "Pinned source and author-reported local Gateway; scientific status unchanged."
+      },
+      "merge": "39cf5a46e9df9caced7792a16c04d3de70c95f2f",
+      "primary_evidence": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/39cf5a46e9df9caced7792a16c04d3de70c95f2f/src/agents/cli-runner/cli-live-session-registry.ts",
+          "sha256": "5b817bcd8b4dae1cc067f35e01310a9fc6c40dfc7aad1866c05c0c3f116404c5"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/39cf5a46e9df9caced7792a16c04d3de70c95f2f/src/agents/cli-runner/execute-plugin.test.ts",
+          "sha256": "85e56a1d4a93e01a94c75871bb095b711c866b51524bbdf7d3be673950f5c626"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/39cf5a46e9df9caced7792a16c04d3de70c95f2f/src/config/zod-schema.agent-defaults-base.ts",
+          "sha256": "22a64fc2a69b7c76e0f149c499b09d68f8739c418ce3f4aceb77e073fb02c16b"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/39cf5a46e9df9caced7792a16c04d3de70c95f2f/docs/gateway/cli-backends.md",
+          "sha256": "b3c480010b0e1e967e9a00e37ccf14fdf6e0ca79e8a6708ca695675d2379bcbb"
+        }
+      ],
+      "scientific_status_change": false
+    },
+    {
+      "id": "relay-harness-native-reply-persistence-two-restarts-v1",
+      "type": "original_preregistered_native_local_result",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/eeb12fa68d2f7bc4d52ed0db9bca97e0b8bbe8b2/results/relay-reply-recovery-v1/report.md",
+      "receipt": "https://github.com/Linxiushen/frontier-signal-lab/blob/eeb12fa68d2f7bc4d52ed0db9bca97e0b8bbe8b2/results/relay-reply-recovery-v1/receipt.json",
+      "recorded_at": "2027-01-01T15:21:45.1791442Z",
+      "hypothesis": "H2",
+      "protocol": "595a94056a7fa8b9e869e099bd9dc60062e354a6",
+      "freeze": "f2c333a7a5baeea8af7e0dbbe4550ad039633c45",
+      "input_revision": "338b4f230733278460781b2b05c9b0b368d75ca5",
+      "fact": "Control kept its first reply across two process restarts. When an external SQLite writer held Relay's terminal transaction through timeout twice, the peer finished both replies but the target remained pending after release and failed on each restart. After explicit retries the third reply alone was saved. Replaying the original request ID and denied retries caused zero additional provider dispatches.",
+      "project_inference": "A stable logical turn ID and a persisted attempt do not establish that a completed provider response reached the conversation. Track provider completion, local commit and user-authorized resubmission independently.",
+      "limitations": "One ordered local pair with three Relay processes and two sessions per arm; controlled HTTP endpoint, external local writer, sampled RSS. No vendor billing, measured crash-durable provider result, distributed guarantee or production performance conclusion.",
+      "product_followup": "https://github.com/Linxiushen/relay-harness/pull/8"
     }
   ],
   "previous_observation_notes": [

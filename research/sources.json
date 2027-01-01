@@ -10358,6 +10358,127 @@
       "project_inference": "A stable logical turn ID and a persisted attempt do not establish that a completed provider response reached the conversation. Track provider completion, local commit and user-authorized resubmission independently.",
       "limitations": "One ordered local pair with three Relay processes and two sessions per arm; controlled HTTP endpoint, external local writer, sampled RSS. No vendor billing, measured crash-durable provider result, distributed guarantee or production performance conclusion.",
       "product_followup": "https://github.com/Linxiushen/relay-harness/pull/8"
+    },
+    {
+      "id": "openclaw-runtime-238508",
+      "type": "first_party_source_review",
+      "recorded_at": "2027-01-01T17:12:18.609582+00:00",
+      "url": "https://github.com/openclaw/openclaw/pull/238508",
+      "repository": "openclaw/openclaw",
+      "author": "obviyus",
+      "fact": "The CLI runner shares createSessionTurnHistory and serializes confirmed native reply items with steering. It preserves stable reply keys, checks expected session/lifecycle/writer on storage, treats stoppable draft text separately and continues to source tool calls from the native CLI log.",
+      "upstream_author_report": "Real Gateway and Claude CLI against a scripted model: on main, killing Gateway during a command lost two preceding completed texts; on the patch each persisted once and a later message got a reply. Steer ordering and Stop duplicate rendering also improved. Both revisions handled an 18-second database lock and both remained unresponsive after a genuinely full disk even after space returned.",
+      "project_inference": "For H2 this separates completed transcript items, stoppable drafts, native-tool ownership and terminal response persistence. A single upstream crash case and a transient writer lock do not resolve full-disk liveness or certify Relay's different receipt path.",
+      "pinned_files": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/0a26d6107f47ee91fff8921d5fc34f792bcad060/src/config/sessions/session-turn-history.ts",
+          "sha256": "b6aad3454794e0cde7ee36810fc56f30a48e22d1194eec873b4f1c399e595e57"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/0a26d6107f47ee91fff8921d5fc34f792bcad060/src/agents/cli-runner/cli-run-transcript.ts",
+          "sha256": "d39975ee636b2897986db617abebca4fd0d754c00140aa9dcba830717318262f"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/0a26d6107f47ee91fff8921d5fc34f792bcad060/src/agents/cli-runner/execute-plugin.ts",
+          "sha256": "9aea2c187ddd2cadbdf4629314a69ddc1f6de01d718537af639d8cd89bffbb7f"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/0a26d6107f47ee91fff8921d5fc34f792bcad060/src/agents/cli-runner/execute-process.ts",
+          "sha256": "3911c9d28da6fc908b2be4b262a8600a82b24bd5f3e2ed84de15d101668dee65"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/0a26d6107f47ee91fff8921d5fc34f792bcad060/src/agents/cli-runner.turn-history.test.ts",
+          "sha256": "54e8673757a83f39543bc603986476a4b6563d307b916e6e75d0479cef914bea"
+        }
+      ],
+      "local_validation": "Source inspection only."
+    },
+    {
+      "id": "openclaw-runtime-238329",
+      "type": "first_party_source_review",
+      "recorded_at": "2027-01-01T17:12:18.609582+00:00",
+      "url": "https://github.com/openclaw/openclaw/pull/238329",
+      "repository": "openclaw/openclaw",
+      "author": "indra622",
+      "fact": "The A2A inbound caller awaits the task store's failure write when an unadopted queued turn is abandoned. A missing reply batch can otherwise leave a discarded task marked working.",
+      "upstream_author_report": "The author held the current Gateway turn against a scripted local Responses server, submitted six subsequent tasks and reported terminal dispositions in queue eviction and reset cases. Counts under drop-new differed between a callback probe and the full Gateway.",
+      "project_inference": "Track task identity and a terminal receipt separately for each discarded follow-up. Queue timing, other overflow policies and service restarts need distinct evidence.",
+      "pinned_files": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/d3ab4ccbeaa6f1adb01445a311b60de34e139d4c/extensions/a2a/src/inbound.ts",
+          "sha256": "be8723005df197e30ce56301dc998ec3bc0ac8b3555defca5e2bb960cdee0006"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/d3ab4ccbeaa6f1adb01445a311b60de34e139d4c/extensions/a2a/src/inbound.test.ts",
+          "sha256": "cfe2c0d988f75821466a3a1484935c5a6f8a277247031b21db24d345427936f1"
+        }
+      ],
+      "local_validation": "Source inspection only."
+    },
+    {
+      "id": "openclaw-runtime-238342",
+      "type": "first_party_source_review",
+      "recorded_at": "2027-01-01T17:12:18.609582+00:00",
+      "url": "https://github.com/openclaw/openclaw/pull/238342",
+      "repository": "openclaw/openclaw",
+      "author": "indra622",
+      "fact": "A2A now propagates explicit aborts from the terminal callback or dispatch result. Completed silent turns can still succeed. Deferred deliveries and an existing retained completion have precedence.",
+      "upstream_author_report": "Local scripted provider with real Gateway: chat.abort/reset/interrupt formerly let a stopped task return a successful empty artifact; the revised Gateway marked the task failed and retained successful controls. The trial merge reported 130 passing A2A tests.",
+      "project_inference": "Abandonment before dispatch and abort after dispatch require different terminal receipts. No local execution, downstream effect count or multi-host guarantee.",
+      "pinned_files": [
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/e72c2dbf986c443314a375d3d7cfdc8a3334c2cb/extensions/a2a/src/inbound.ts",
+          "sha256": "7ace1b5fe76d2eda3d77c2439aeca401ecfe59940ff012e4ed1f987cd5dc677a"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/e72c2dbf986c443314a375d3d7cfdc8a3334c2cb/extensions/a2a/src/inbound.test.ts",
+          "sha256": "bc9190d9300b095afda10d6742c06b67bab4180c3bdeb594baa347d9c1affb1c"
+        }
+      ],
+      "local_validation": "Source inspection only."
+    },
+    {
+      "id": "pi-roam-release-scoped-exports-3ae0194",
+      "type": "first_party_source_review",
+      "recorded_at": "2027-01-01T17:12:18.609582+00:00",
+      "url": "https://github.com/earendil-works/pi/commit/3ae0194a72af8033049b6b9afded174d718f1086",
+      "repository": "earendil-works/pi",
+      "author": "badlogic",
+      "fact": "Pi Roam now records release-scoped symbol mappings, including ForwardsOn -> ForwardsOnV1 for a plugin written against the 1.12 ports API. Chord resolves moved API imports according to the package's declared release; Pi Roam's plugin checker warns about a missing exact development version.",
+      "upstream_author_report": "The commit describes checking historical exports against current files and the changelog. No local builder, old plugin or installed client was executed here.",
+      "project_inference": "This is a concrete version-resolution mechanism for a consumer harness's extensions. It supplies no evidence that a resumed evaluation reused the same compiler output, running tool or grading function.",
+      "pinned_files": [
+        {
+          "url": "https://github.com/earendil-works/pi/blob/3ae0194a72af8033049b6b9afded174d718f1086/apps/roam/moved.json",
+          "sha256": "bb27c921086f30dd4b0341ae869850906fd298fde4c4113da0d5f01ef6f3f3b0"
+        },
+        {
+          "url": "https://github.com/earendil-works/pi/blob/3ae0194a72af8033049b6b9afded174d718f1086/apps/roam/src/plugin-kit/check.ts",
+          "sha256": "9c2eebab75cf55848b6d7c1afbd076bb2eaffae8494488de57e3357341c6f883"
+        },
+        {
+          "url": "https://github.com/earendil-works/pi/blob/807b598fd6017f8b5ab825d86c4a52fd334c8d9b/packages/chord/src/node/plugins/build.ts",
+          "sha256": "292378332c03a74be38ef630c46aa2d7b580449fdf9ba251576a1545aaee3e65"
+        },
+        {
+          "url": "https://github.com/earendil-works/pi/blob/467c484727c0f0b86f089b7624099d4065614180/apps/roam/plugins/ports/contract.ts",
+          "sha256": "7b9c4c5e85e4bc85be5b16719d4c1952fc1c8afdf9bc65eaea98d9a71b79be60"
+        }
+      ],
+      "local_validation": "Source inspection only."
+    },
+    {
+      "id": "lm-eval-repeat-recovery-v1",
+      "type": "original_preregistered_native_local_result",
+      "recorded_at": "2027-01-01T17:25:29.684209+00:00",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/3a061d23255972049b823e6a55d784d3f248b217/results/lm-eval-repeat-recovery-v1/README.md",
+      "receipt": "https://github.com/Linxiushen/frontier-signal-lab/blob/3a061d23255972049b823e6a55d784d3f248b217/results/lm-eval-repeat-recovery-v1/receipt.json",
+      "protocol": "710250de3fea22efd63487336f9d2cedd12d0e35",
+      "freeze": "3959831f0c3847553f45a862315c1050d4e934e1",
+      "input_revision": "65a25f43a712bceced763bcb2a1e31e16936253f",
+      "fact": "In two completed evaluations per configuration, omitting do_sample gave mean fixture accuracy 0.5 twice; explicit do_sample=true gave 1.0 twice. The second restart of the implicit configuration served no HTTP requests. Effective provider inputs matched per prompt.",
+      "project_inference": "The majority filter cannot distinguish independently served repeats from reused responses. Record response provenance alongside vote counts when continuing an evaluation.",
+      "limitations": "A two-item predetermined loopback fixture on one CPU host, one run per configuration and no inference. This does not measure benchmark quality or deployed-provider behavior."
     }
   ],
   "previous_observation_notes": [

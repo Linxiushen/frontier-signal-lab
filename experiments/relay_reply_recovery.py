@@ -45,6 +45,11 @@ def save(path, value):
 
 
 class Arm:
+    max_provider_arrivals = 3
+
+    def worker_bootstrap(self, epoch):
+        return BOOT
+
     def __init__(self, arm, repo, work):
         self.arm, self.repo, self.work = arm, repo, work
         self.db = work / "relay.sqlite"
@@ -88,7 +93,7 @@ class Arm:
                     require(self.path == "/chat/completions", "unexpected provider route")
                     with owner.arrival_lock:
                         ordinal = len(owner.trace["provider"]) + 1
-                        require(ordinal <= 3, "more than three provider calls")
+                        require(ordinal <= owner.max_provider_arrivals, "provider arrival limit")
                         entry = dict(ordinal=ordinal, path=self.path, received_ns=now(),
                                      request_raw=raw.decode(), request_sha256=hashlib.sha256(raw).hexdigest())
                         owner.trace["provider"].append(entry)
@@ -112,7 +117,7 @@ class Arm:
     def process(self, epoch, port):
         self.check()
         endpoint = f"http://127.0.0.1:{port}/chat/completions"
-        args = [sys.executable, "-I", "-B", "-u", "-c", BOOT, str(self.repo), endpoint,
+        args = [sys.executable, "-I", "-B", "-u", "-c", self.worker_bootstrap(epoch), str(self.repo), endpoint,
                 "--db", str(self.db), "--port", "0"]
         log = self.work/f"stderr-{epoch}.log"
         startup = self.work/f"stdout-{epoch}.log"

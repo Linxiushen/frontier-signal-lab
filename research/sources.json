@@ -10696,6 +10696,66 @@
       "interpretation": "Selecting a prompt on a small development panel overstated its transferable gain in this configuration.",
       "limits": "A small public benchmark sample and fixed prompt menu on one CPU host. No population-level test, data-contamination audit, frontier-model inference or training.",
       "audit_file": "https://github.com/Linxiushen/frontier-signal-lab/blob/7d86e1ceff1f10bcf89b158b7d3b9d72e8d4448d/results/arc-prompt-budget-v1/audit.json"
+    },
+    {
+      "id": "openclaw-stored-result-terminal-retries-238877",
+      "type": "primary_merged_upstream_runtime_fix",
+      "url": "https://github.com/openclaw/openclaw/pull/238877",
+      "commit": "https://github.com/openclaw/openclaw/commit/82868a35713036ce641d5166d26b7abbe217f854",
+      "merged_at": "2027-01-02T03:01:15Z",
+      "recorded_at": "2027-01-02T03:17:53.707605+00:00",
+      "github_pr_author": "obviyus",
+      "fact": "The stored command-result path now records a failed outward delivery before propagating its error. Its retry policy classifies billing and auth_permanent as terminal; result delivery can surface a terminal reason on a later attempt, and wake settling preserves an already answered outcome. Regression definitions exercise a later billing error through the Gateway and transient/terminal outcome handling.",
+      "author_report": "The PR author reports four native Gateway test cases with a stand-in model, including a restart 700 ms after a failed turn and a later billing failure. They expressly report a remaining short window where a crash after failure may lose the retry.",
+      "interpretation": "For durable result delivery, the failure's origin (external transport or model turn), terminal classification and recorded prior acknowledgement each affect whether a retry remains valid. These suggest separate assertions for H2.",
+      "limits": "Source and test definitions read only. The reported crash window was not reproduced locally. No production channel, real model, two-restart experiment or H2 evidence-level change.",
+      "code_and_tests": [
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/auto-reply/reply/agent-lifecycle-terminal.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/auto-reply/reply/result-retry-policy.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/auto-reply/reply/session-event-automation-result.test.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/auto-reply/reply/session-event-delivery.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/auto-reply/reply/session-event-handoff.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/sessions/wake.test.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/src/sessions/wake.ts",
+        "https://github.com/openclaw/openclaw/blob/82868a35713036ce641d5166d26b7abbe217f854/test/gateway-exec-result-retry.e2e.test.ts"
+      ],
+      "hypotheses": [
+        "H2"
+      ],
+      "evidence_level": "merged upstream code and regression definitions inspected; upstream author reports retained separately; no independent runtime execution"
+    },
+    {
+      "id": "openclaw-active-run-stop-target-238713",
+      "type": "primary_merged_upstream_runtime_fix",
+      "url": "https://github.com/openclaw/openclaw/pull/238713",
+      "commit": "https://github.com/openclaw/openclaw/commit/df956a45e70182d195a406b2c19748e9a43557a1",
+      "merged_at": "2027-01-02T01:19:44Z",
+      "recorded_at": "2027-01-02T03:17:53.707605+00:00",
+      "github_pr_author": "vyctorbrzezowski",
+      "fact": "The Gateway in-flight selector excludes injecting inputs and inputs preparing behind an unfinished active turn. Its history-recovery regression covers an external running reply with pending steering or queued inputs, so a history-based abort can target the running reply.",
+      "author_report": "The author reports a Gateway RPC sequence with one held synthetic-provider turn and two follow-ups: before the fix three Stop actions discarded both waiting messages; after the change one Stop ended the intended turn and both messages reached the provider in order. The PR reports 31 focused Gateway tests.",
+      "interpretation": "H2 cancellation tests can bind the abort target to the running turn identity and independently verify queued follow-up order under send/stop overlap.",
+      "limits": "Source and test definitions inspected. The author used the client RPC sequence, not a physical phone. No independent runtime run, live model, restart coverage or production guarantee.",
+      "code_and_tests": [
+        "https://github.com/openclaw/openclaw/blob/df956a45e70182d195a406b2c19748e9a43557a1/src/gateway/chat-inflight-snapshot.runtime.ts",
+        "https://github.com/openclaw/openclaw/blob/df956a45e70182d195a406b2c19748e9a43557a1/src/gateway/server-methods/chat-history-recovery.test.ts"
+      ],
+      "hypotheses": [
+        "H2"
+      ],
+      "evidence_level": "merged upstream code and regression definitions inspected; upstream author reports retained separately; no independent runtime execution"
+    },
+    {
+      "id": "openbook-transfer-v1",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/887287507085a45fcea05bf48459bd44fb55004a/results/openbook-transfer-v1/report.md",
+      "type": "original_native_cpu_score_audit_incomplete_run",
+      "recorded_at": "2027-01-02T03:30:10.368312+00:00",
+      "protocol_commit": "4f5e8e4d123316a5f1c32b35e2bf6cae321a86e6",
+      "runner_commit": "944a14401fb813ea6a4f1383b4603dba497fec4f",
+      "fact": "An independent records-only audit recovered 5,976 option likelihoods across 498 held-out OpenBookQA questions and three frozen ARC-Easy templates. Baseline 132 correct, Q/A 152 and Correct response 128. The equal-weight descriptive gain was 8/747 in accuracy units (+1.07 percentage points).",
+      "interpretation": "The preregistered transfer decision is unavailable. On this panel the two nonbaseline prompts moved accuracy in opposite directions.",
+      "limits": "The supervisor exited on psutil.NoSuchProcess after all 30 score files were written. No job or completion manifest, end-to-end throughput, peak RSS or observer cost. Torch and Transformers versions differ from the earlier ARC trial. One model and one CPU host.",
+      "audit_file": "https://github.com/Linxiushen/frontier-signal-lab/blob/887287507085a45fcea05bf48459bd44fb55004a/results/openbook-transfer-v1/scores-audit.json"
     }
   ],
   "previous_observation_notes": [

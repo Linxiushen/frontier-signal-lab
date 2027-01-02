@@ -10602,6 +10602,100 @@
       },
       "interpretation": "Explicit depth history, working-set high-water and training-token throughput are separate measurements; only the held-out loss evaluates the registered quality comparison.",
       "limitations": "One 14M pretrained checkpoint, two seeds, seven public addresses as terminal evaluation, one Windows CPU host, no distributed communication or accelerator measurements. The historic saved-tensor INT8 failures remain separate."
+    },
+    {
+      "id": "verifiers-responses-timing-replay-3660",
+      "type": "reviewed_merged_upstream_source",
+      "url": "https://github.com/PrimeIntellect-ai/verifiers/pull/3660",
+      "recorded_at": "2027-01-01T23:18:08.261605+00:00",
+      "published_at": "2027-01-01T21:37:28Z",
+      "revision": "60d2940639ab401fee5ecec56834c1905dfc9bfa",
+      "fact": "The Responses dialect configures a 24h deadline and a hosted clock for persistent effort. It restores missing timing items only from trace history anchored to an output ID replayed by this branch.",
+      "author_report": "The PR author reports a pinned CLI and ACP adapter with a local streaming provider. The second request included the original deadline, clock history and tool result.",
+      "interpretation": "A restored conversation can have the same displayed text while the evaluator receives a different sequence of timing or tool items. Replay consistency needs a check against the actual provider-bound sequence.",
+      "limits": "Inspected the merged source and PR. Our pass did not execute Verifiers, train a model, or measure score changes.",
+      "files": [
+        {
+          "url": "https://github.com/PrimeIntellect-ai/verifiers/blob/60d2940639ab401fee5ecec56834c1905dfc9bfa/docs/harnesses.md",
+          "blob": "14cb6a632860c11c96b6b725f63297d853e593aa",
+          "sha256": "6a565b9a8cf566c65ccec6824fa42966e4cc61efec87efa0cf8fa96305a3b395"
+        },
+        {
+          "url": "https://github.com/PrimeIntellect-ai/verifiers/blob/60d2940639ab401fee5ecec56834c1905dfc9bfa/verifiers/v1/dialects/responses.py",
+          "blob": "99d880b1a9797e7b17d648be9b154e2854244c91",
+          "sha256": "8cc72f13e9abde011727dd84050662d6a1e56b6df01f82c070fdeca4c1445b32"
+        },
+        {
+          "url": "https://github.com/PrimeIntellect-ai/verifiers/blob/60d2940639ab401fee5ecec56834c1905dfc9bfa/verifiers/v1/interception/server.py",
+          "blob": "024592883806a4457b9627f1b5e62080cf403963",
+          "sha256": "320f6190b5170156e4446b8cb1124db1729313f72e6ef3f40a4d9df9ebe96b38"
+        }
+      ]
+    },
+    {
+      "id": "relay-contended-reply-restart-regression-8a69af2",
+      "type": "owned_product_native_regression",
+      "recorded_at": "2027-01-01T23:18:08.261605+00:00",
+      "url": "https://github.com/Linxiushen/relay-harness/commit/8a69af22edfa1627705654a8c71b7a9411bfc163",
+      "pr": "https://github.com/Linxiushen/relay-harness/pull/8",
+      "base": "5c3cae5a4e789656203dd7d7412a010a8841388b",
+      "head": "8a69af22edfa1627705654a8c71b7a9411bfc163",
+      "fact": "Held a writer lock on the real conversation database, observed the adapter return, kept the lock for six seconds and killed Relay before releasing it. Both restarts on the old PR head returned failed with no reply. Both restarts on the updated head returned the original first-attempt answer. Each run sent one request to a loopback model service.",
+      "interpretation": "This product revision can recover a completed answer during main-database contention after a separate result record has been saved. The negative observation on the earlier revision still stands.",
+      "limits": "One case per revision on one Windows host. The check covers process termination after persistence, not power failure, a crash before either persistence step, or live provider billing.",
+      "validation": {
+        "base_manifest": {
+          "path": "reports/runs/20270101T230631Z/relay-red/manifest.json",
+          "sha256": "60856198b5931f4647b46481777d6ece15de8738f00cd06919d89e5037f9bc08"
+        },
+        "head_manifest": {
+          "path": "reports/runs/20270101T230631Z/relay-green/manifest.json",
+          "sha256": "414de8ca3e68ed0cbb60770a6a49ca0c13e3b1d17635026f43925da61190dea9"
+        },
+        "runner": {
+          "path": "reports/runs/20270101T230631Z/recovery-check.py",
+          "sha256": "2aa22975763485b529cf4f98d975ecfc690ac97beb3d6268337f7fb9e54bdf46"
+        }
+      }
+    },
+    {
+      "id": "openclaw-route-restart-notice-238821",
+      "type": "reviewed_merged_upstream_source",
+      "url": "https://github.com/openclaw/openclaw/pull/238821",
+      "primary_sources": [
+        "https://github.com/openclaw/openclaw/pull/238758",
+        "https://github.com/openclaw/openclaw/pull/238821"
+      ],
+      "recorded_at": "2027-01-02T01:24:28.171233+00:00",
+      "fact": "Two merged gateway changes persist the original sender/routing information with the interrupted turn and route a terminal notification after recovery stops. The notification checks current access. Source and native test file blobs are pinned in primary-source-readback.json.",
+      "author_report": "Contributor obviyus reports a real Gateway using Telegram and web chat, including two process kills, a prior tool effect, duplicate input delivery, sender access removal and bounded retries. The follow-up specifically reports Telegram execution and Slack unit coverage.",
+      "interpretation": "For H2 and a consumer harness, terminal delivery on retry exhaustion and recovery authorization belong in the public end-user outcome, alongside single-effect replay.",
+      "limits": "Read merged source files and tests. Did not execute the upstream system in this pass."
+    },
+    {
+      "id": "openclaw-host-trajectory-211666",
+      "type": "reviewed_merged_upstream_source",
+      "url": "https://github.com/openclaw/openclaw/pull/211666",
+      "primary_sources": [
+        "https://github.com/openclaw/openclaw/pull/211666"
+      ],
+      "recorded_at": "2027-01-02T01:24:28.171233+00:00",
+      "fact": "A merged OpenClaw dispatcher change makes host-owned trajectory recording available to third-party harnesses beyond Codex when capture is enabled, and adds native selection regression coverage.",
+      "author_report": "Author reports a packaged third-party harness, loopback gateway and export from a persisted session, without provider credentials or a model.",
+      "interpretation": "The same host-owned recording capability can make traces comparable across runtime adapters.",
+      "limits": "Read merged source files and tests. Did not execute the upstream system in this pass."
+    },
+    {
+      "id": "arc-prompt-budget-v1",
+      "url": "https://github.com/Linxiushen/frontier-signal-lab/blob/7d86e1ceff1f10bcf89b158b7d3b9d72e8d4448d/results/arc-prompt-budget-v1/report.md",
+      "type": "original_preregistered_native_cpu_result",
+      "recorded_at": "2027-01-02T01:24:28.171233+00:00",
+      "protocol_commit": "7c8a58d199c8028c32a738332da0045926b49572",
+      "runner_commit": "28f31dee287ead24ec99374167b8f8526431a6b5",
+      "fact": "One pretrained Pythia-14M model, three disjoint panel pairs, 48 development and 96 terminal ARC-Easy questions. Selecting from eight templates instead of using the fixed template raised mean development acc_norm by 6.25 percentage points; mean terminal acc_norm fell 2.0833 points. The 8.3333-point gap was positive on two of three panels and met the preregistered workload criterion.",
+      "interpretation": "Selecting a prompt on a small development panel overstated its transferable gain in this configuration.",
+      "limits": "A small public benchmark sample and fixed prompt menu on one CPU host. No population-level test, data-contamination audit, frontier-model inference or training.",
+      "audit_file": "https://github.com/Linxiushen/frontier-signal-lab/blob/7d86e1ceff1f10bcf89b158b7d3b9d72e8d4448d/results/arc-prompt-budget-v1/audit.json"
     }
   ],
   "previous_observation_notes": [

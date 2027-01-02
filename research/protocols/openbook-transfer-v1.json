@@ -1,0 +1,20 @@
+{
+  "id": "openbook-transfer-v1",
+  "question": "Do the three previously selected ARC-Easy prompts retain at least half of their average development gain on a second multiple-choice task, OpenBookQA, with selection closed?",
+  "caller": "A prompt-search author transferring a fixed policy to a new evaluation task through lm-evaluation-harness ConfigurableTask and HFLM on one CPU host. The number of option likelihood requests scales with candidates, documents and options.",
+  "origin": "73e00cfcffec1bd78cf7d36cde9ab03f96e2156c",
+  "arc_protocol_sha256": "694f8f445694fa2d03d3fd79ed4d2e285f2a72c04b4c69e8851bb47fc93dbdf2",
+  "arc_receipt_sha256": "b99ae94f3c08a5a3b0c8c1ec9de4b4f0e61f0502cc53f53bec29f0e93336d22d",
+  "test_url": "https://huggingface.co/datasets/allenai/openbookqa/resolve/388097ea7776314e93a529163e0fea805b8a6454/main/test-00000-of-00001.parquet",
+  "test_sha256": "cd5483e366daa230c1c87bbdc512d8b7229f14f6dd04d19fc8b1a3855aaaa8a3",
+  "test_bytes": 55535,
+  "expected_rows": 500,
+  "min_eligible_rows": 450,
+  "block_size": 50,
+  "policy": {"prior_budget": 8, "arc_seeds": [703, 1109, 2003], "winners": [6, 5, 0], "weights": [1, 1, 1], "baseline": 0},
+  "design": "Cross all frozen prompts with the same eligible questions. Retain test file order, excluding previously seen question text among the 144 selected ARC rows or an earlier OpenBookQA row. Normalize NFKC, casefold and collapse whitespace. No filtering on answers or scores. Stop if fewer than 450 remain or if the identified source rows or four options per item differ from the frozen contract. No OpenBookQA development or training rows are used. No search, new templates or replacement terminal runs.",
+  "evaluation": "Use the six fingerprinted native harness sources, six model files and eight prompt strings in the pinned ARC protocol. Render question_stem as question, use space-prefixed answer texts, first maximum breaking ties, default native acc_norm by character length. Record native raw and normalized metrics and each loglikelihood. Test open follows a committed runner freeze and a fresh exclusive open marker. Within each consecutive block rotate candidate order (0,5,6) by block index modulo three.",
+  "analysis": "The finite-panel primary estimand is average acc_norm of the three original selection outcomes minus fixed prompt 0 accuracy on exactly the same items. It equals (correct5+correct6-2*correct0)/(3*N). At least +1/32 (3.125 percentage points, half the original development gain of 3/48) meets the transfer criterion. A smaller positive gain is partial transfer below criterion. A zero or negative difference shows no positive transfer on this task. Report per-prompt paired improvements/losses and raw accuracy secondarily. No population significance or new prompt ranking is claimed.",
+  "resources": {"workers": 1, "device": "cpu", "dtype": "float32", "torch_threads": 2, "interop_threads": 1, "batch_size": 4, "max_length": 1024, "max_options_per_doc": 4, "max_scored_options_total": 6000, "max_wall_seconds_per_phase": 360, "sampled_process_tree_rss_cap_bytes": 2147483648, "max_artifact_bytes": 16777216, "sampling_interval_s": 0.15},
+  "evidence": "Publish a compact trace, audit and frozen runner. Report end-to-end worker time including data setup, effective scored options/s, warm block-call p50 and p95, sampled peak process-tree RSS, observer CPU or wall time as measured and trace size. Single worker, zero inter-worker transfers. Public task and small model may overlap pretraining; result applies only to this fixed policy, task and endpoint."
+}

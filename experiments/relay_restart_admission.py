@@ -149,8 +149,8 @@ class Client:
 
 
 @contextmanager
-def relay_process(repo, work, endpoint, events, sampler):
-    args = [sys.executable, "-B", "-u", "-c", CHILD, str(repo), endpoint, "--db", str(work/"relay.sqlite"), "--port", "0"]
+def relay_process(repo, work, endpoint, events, sampler, *, child=CHILD):
+    args = [sys.executable, "-B", "-u", "-c", child, str(repo), endpoint, "--db", str(work/"relay.sqlite"), "--port", "0"]
     with (work/"server.log").open("ab") as log:
         proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log, text=True,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

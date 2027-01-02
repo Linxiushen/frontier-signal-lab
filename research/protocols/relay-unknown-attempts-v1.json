@@ -1,0 +1,23 @@
+{
+  "id": "relay-unknown-attempts-v1",
+  "hypothesis": "Durably counting unacknowledged external attempts can preserve a four-call cap across two process deaths. Without downstream settlement evidence it may also deny fresh work after all remote calls have completed.",
+  "prior": "relay-restart-admission-v1 measured outstanding work at 4/8/12 across two reopens; the open question was a durable unknown-attempt policy.",
+  "caller": "Relay desktop chat HTTP service, real SQLite transactions for new messages and explicit retries, and the DeepSeek, Kimi and MiniMax adapter call paths.",
+  "input_head": "12de6fac36c156a03f1ee98a1288a0726dfb15bd",
+  "intervention": "On a fresh dedicated DB, atomically reserve a row on admission or attempt increment, and release the exact attempt only after an adapter returns a complete answer. Stop, local restart and network ambiguity cannot release an unknown row. The provider cannot supply receipts to a replacement process. Baseline uses the unchanged preview.",
+  "rollback": "Only the second arm loads the opt-in subclass and triggers. Its database is experiment-only. The baseline and the normal product entry point retain the original runtime.",
+  "preregistration": "Freeze the code, protocol and input revision in Git before a single run with two independent new DBs. A failure retains that arm's available evidence; no same-freeze repeat.",
+  "order": ["baseline", "durable"],
+  "conditions": "One loopback model fixture per arm continues after disconnect. The three local Relay processes use a common database within each arm. The model fixture is a separate HTTP endpoint in the driver process. No external model or paid calls.",
+  "workload": "Each arm has two warm completed turns, including an explicit cross-model history grant. Three waves of four offered external attempts: 10 first submissions and two explicit retries. Stop waiting for one admitted turn in epoch one, then probe overflow in each epoch. Kill the CLI after epochs one and two. In epoch two remove the Kimi key and require 409 on an unconfirmed retry and 400 on confirmed keyless retry. Check identical request replay and conflicting content in both later epochs. In epoch three allow all remote jobs to finish, offer one fresh external turn, then one local demo turn.",
+  "primary_tests": [
+    "Independently reconstruct downstream peak from peer timestamps. Baseline prediction exceeds four; durable prediction is at most four. Reconstruct waves using native requests and three distinct PIDs.",
+    "No silently admitted 503, no automatic repeat on replay, original stopped turn stays stopped, no keyless or unconfirmed dispatch. Explicit retry increments the existing turn ID exactly once when admitted.",
+    "After all recorded remote jobs finish, measure whether fresh external work can run. Predicted baseline accepts and durable rejects while four unknown rows remain; local demo must complete in both.",
+    "At startup the protected arm must recycle warm positively acknowledged slots; verify no outstanding rows after warm-up and exactly the four original attempts retained at the end."
+  ],
+  "limits": {"epochs_per_arm":3,"external_wave_offers":12,"overflow_probes":3,"processes_concurrent":1,"provider_barrier_timeout_s":30,"http_timeout_s":5,"condition_timeout_s":10,"workload_wall_threshold_s_per_arm":60,"sampled_rss_threshold_mib_each_process":256,"http_observation_threshold_per_arm":180,"paid_calls":0,"training":false},
+  "metrics": "Report done/offered and admitted/offered, provider peak, post-drain recovery success, wave done per arm wall second, HTTP and terminal-observation p50/p95/max, separate sampled RSS peaks, body bytes, trace size/write time and sampler CPU. Each arm wall runs before fixture thread startup through final CLI exit; excludes observer/server cleanup. UTC is stored in run receipts, intervals use monotonic nanoseconds.",
+  "seed": "UUID5 over arm/prompt for client requests. Native session IDs and OS PIDs are recorded. No random model sampling.",
+  "evidence_level": "Small ordered single-host behavioral comparison. Different admission rates and polling schedules limit speed comparisons. No real model quality, billing, source-of-truth vendor cancellation or production finding."
+}

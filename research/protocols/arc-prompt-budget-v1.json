@@ -1,0 +1,47 @@
+{
+  "id": "arc-prompt-budget-v1",
+  "question": "When a prompt author picks the highest ARC-Easy development accuracy from a larger nested menu, how much of the selected gain transfers to a separately opened test panel?",
+  "caller": "A prompt search around EleutherAI lm-evaluation-harness evaluate, ConfigurableTask multiple_choice and the native Hugging Face HFLM likelihood adapter. The cost driver is one model score per answer option per candidate and item.",
+  "model": "EleutherAI/pythia-14m@cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "data": "allenai/ai2_arc@210d026faf9955653af8916fad021475a3f00453/ARC-Easy",
+  "dataset_files": {
+    "validation": {"rows": 570, "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"},
+    "test": {"rows": 2376, "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"}
+  },
+  "model_files": {
+    "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+    "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+    "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809",
+    "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+    "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090"
+  },
+  "harness_sha256": {
+    "evaluator.py": "cd846ba732aedcd96e534bac9b91e01364dae9be75b04bbb69c85c4a2531a0e5",
+    "evaluator_utils.py": "063f0bcb3a559124911e2b2c9135e7494e72ec77393db309ea739cbdf93b1ac4",
+    "api/task.py": "78dc48d0be352f5bf98c183ff174c65e5af59893164bcf7ae349f7864e5674f0",
+    "api/model.py": "7ac683d9d7aba102844d891afd19da0906bda134eaf07b2927fd78a190ce4aa7",
+    "config/task.py": "51a76194e159024b1cb228abf3741f53cfa16741498e403fc228691f4136178c",
+    "models/huggingface.py": "d1323303369e2c68b6bb0f6ebdcb558162fed1c7499ee39a2b87404e3d4f4c19"
+  },
+  "templates": [
+    "Question: {{question}}\nAnswer:",
+    "{{question}}\nThe answer is",
+    "Science quiz\n{{question}}\nAnswer:",
+    "Student: {{question}}\nTeacher:",
+    "Choose the correct answer.\n{{question}}\nAnswer:",
+    "Q: {{question}}\nA:",
+    "{{question}}\nCorrect response:",
+    "Question: {{question}}\nThe best answer is"
+  ],
+  "seeds": [703, 1109, 2003],
+  "budgets": [1, 2, 4, 8],
+  "rows_per_seed": {"validation": 16, "test": 32},
+  "sampling": "For each split, sort zero-based Parquet row indices by the hex SHA-256 of UTF-8 split/index. Assign consecutive, disjoint panels to seeds in listed order. Preserve this order inside the task. Abort on duplicate selected IDs or identical stripped question text across panels or splits.",
+  "ordering": "Candidate 0 is always first. Sort 1..7 by hex SHA-256 of UTF-8 seed/candidate. At each budget use the earliest candidate attaining maximal development acc_norm in the prefix.",
+  "score": "Native ARC-Easy zero-shot: doc_to_choice=choices.text, target=choices.label.index(answerKey), default space delimiter, native multiple_choice process_results. Primary accuracy is acc_norm: argmax over choice loglikelihood divided by character length, first option on ties. Report raw accuracy as secondary. Store choice-level likelihoods and freeze source hashes. A byte-mutated evaluator control must be rejected before scoring.",
+  "seal": "Development opens validation only. Write all 24 seed/candidate records and winners, hash them and freeze their manifest before downloading or opening the terminal test file. Terminal evaluates only distinct winners per panel including the fixed baseline, once per winner on that panel. No winner reselection, retries after scoring, or budget increases.",
+  "contrast": "For each seed and budget, gain is accuracy of its winner minus that split's score for candidate 0. Primary gap is the equal-seed mean of development gain minus terminal gain at budget 8. Call it supportive on this workload only if mean development gain is positive, mean gap >=0.05, and gap is positive on at least two seeds. Otherwise retain as inconclusive or contrary; no population significance claim.",
+  "resources": {"workers": 1, "model_dtype": "float32", "device": "cpu", "torch_threads": 2, "torch_interop_threads": 1, "batch_size": 4, "max_length": 1024, "no_truncation_of_selected_pairs": true, "max_wall_seconds_per_phase": 360, "sampled_process_tree_rss_cap_bytes": 2147483648, "max_options_per_doc": 6, "max_scored_options_total": 4608, "max_artifact_bytes": 25165824},
+  "report": "Per seed and budget: selected prompt, native primary and raw accuracies on both panels, gaps and denominators. Report actual option requests, job throughput and elapsed time, per native evaluator call latency p50/p95, sampled process-tree peaks, observer cost and payload/trace volume. This is a single-host CPU prompt-selection check on a public benchmark; pretraining overlap is unknown. It estimates neither population-level bias nor frontier-model quality."
+}

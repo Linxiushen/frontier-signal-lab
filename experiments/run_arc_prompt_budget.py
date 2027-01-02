@@ -18,10 +18,18 @@ def phase(command, split, raw, limits, env):
     with (raw/f"{split}.log").open("xb") as log:
         with subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT,env=env,
                               creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0)) as proc:
-            tree=psutil.Process(proc.pid)
+            tree=None
             while proc.poll() is None:
                 tick=time.monotonic()
-                members=[tree,*tree.children(recursive=True)] if tree.is_running() else []
+                try:
+                    if tree is None:
+                        tree=psutil.Process(proc.pid)
+                    members=[tree,*tree.children(recursive=True)]
+                except psutil.NoSuchProcess:
+                    if proc.poll() is None:
+                        raise
+                    observed+=time.monotonic()-tick
+                    break
                 rss=0
                 for member in members:
                     try:
